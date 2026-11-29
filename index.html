@@ -1609,19 +1609,26 @@ homeTaskbar.addEventListener('click', event => {
 window.addEventListener('hashchange', followTaskbarLink);
 followTaskbarLink();
 </script>
-<audio id="bgm" src="audio/campfire.mp3" loop muted autoplay playsinline preload="auto"></audio>
+<audio id="bgm" src="audio/campfire.mp3" loop preload="auto" playsinline></audio>
 <script>
 (function () {
-  const a = document.getElementById('bgm');
+  var a = document.getElementById('bgm');
   a.volume = 0.6;
-  a.play().catch(() => {});
-  const evts = ['pointerdown', 'mousedown', 'touchend', 'keydown', 'click'];
+  var evts = ['mousedown', 'click', 'touchend', 'keydown'];
+  function cleanup() { evts.forEach(function (e) { removeEventListener(e, unlock, true); }); }
   function unlock() {
     a.muted = false;
-    a.play().catch(() => {});
-    evts.forEach(e => removeEventListener(e, unlock, true));
+    var p = a.play();
+    if (p && p.then) {
+      p.then(cleanup).catch(function () { a.muted = true; a.play().catch(function () {}); });
+    } else { cleanup(); }
   }
-  evts.forEach(e => addEventListener(e, unlock, true));
+  a.muted = false;
+  a.play().catch(function () {
+    a.muted = true;
+    a.play().catch(function () {});
+    evts.forEach(function (e) { addEventListener(e, unlock, true); });
+  });
 })();
 </script>
 </body>
