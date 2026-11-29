@@ -1613,22 +1613,36 @@ followTaskbarLink();
 <script>
 (function () {
   var a = document.getElementById('bgm');
+  var started = false;
+  var evts = ['pointerup', 'mousedown', 'click', 'touchend', 'keydown'];
   a.volume = 0.6;
-  var evts = ['mousedown', 'click', 'touchend', 'keydown'];
-  function cleanup() { evts.forEach(function (e) { removeEventListener(e, unlock, true); }); }
+
+  function cleanup() {
+    evts.forEach(function (e) { removeEventListener(e, unlock, true); });
+  }
+  function begin() { started = true; cleanup(); }
   function unlock() {
     a.muted = false;
     var p = a.play();
-    if (p && p.then) {
-      p.then(cleanup).catch(function () { a.muted = true; a.play().catch(function () {}); });
-    } else { cleanup(); }
+    if (p && p.then) { p.then(begin).catch(function () {}); } else { begin(); }
   }
-  a.muted = false;
-  a.play().catch(function () {
-    a.muted = true;
-    a.play().catch(function () {});
-    evts.forEach(function (e) { addEventListener(e, unlock, true); });
-  });
+
+  evts.forEach(function (e) { addEventListener(e, unlock, true); });
+
+  var first = a.play();
+  if (first && first.then) { first.then(begin).catch(function () {}); }
+
+  // Download the whole file now so the first tap plays with no wait (iPhones ignore preload).
+  if (window.fetch && window.URL && window.Blob) {
+    fetch('audio/campfire.mp3')
+      .then(function (r) { return r.blob(); })
+      .then(function (b) {
+        if (started || !a.paused) return;
+        a.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
+        a.load();
+      })
+      .catch(function () {});
+  }
 })();
 </script>
 </body>
