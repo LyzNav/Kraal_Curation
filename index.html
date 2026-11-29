@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kraal Curation</title>
+<link rel="preload" as="audio" href="audio/campfire.mp3">
 <link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACN0lEQVR42u2doU4DURBFW8IHYNB1kOCx5QtwdVhwCNB8BAgctXU4JApShycBV43hD0DviE4m82Z3Znuu22zSlNzMuXNf22U6SabDg5O/yNf/+f2cZvp79yYIAzAADaZwHlqZ/nxxGfp+FqtlqsxgAkAQBqAxZYDG/GjGR2dE60xgAkAQBqDKGSCZn53xrTPCmwlMAAjCAFQpA8bG/Pnj7db779f3oZnABIAgDECZM6A184/OTjvX328fqZivqXUmMAEgCAPQgNrXmO+VxvyhM8HLfGuGykxgAkAQBqBMPcC791djvuwFXuZbewETAIIwAGXqAV5lY7717Cc6E5gAEIQwIFMPqPYZr/c83ytvJshewASAIAxAY+oBfTNdMrnvjPjabDrXx7PZ1vtMAAhCGLBLGWBlsnXPjma+9n4k89X7ayYABCEMGE8GRDN+aMk9/urloXP9dH5DDwBBCAN2NgP6Znrfe795z6cHgCCEATuUAdWZb93j50pPoAeAIIQBhdT89wHZmO/tKd7vivL7ABCEMIAeEMd8jcnWPV0727G+PhMAghAGVO4BUt5ekP0z5NZ7vxQ9AAQhDMjcAySjtEwY+uzGu+dHn/fzzDgQhDCgUg/Q5P28wPus5ux7P8+OBkEIAyr3AE2ScYvV0pQJGmMlk63f24k+779bv7qYzwSAIIQBlXuAtSdI8b8kmQAQhDBgvBlgzQQtI1qf98s93tp7mAAQhDCADMiTGVZFM50JAEEIAwrpH1a+DN7IrpIJAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADiklEQVR42u3dL3IUQRTAYYbaA8REx0FVPDacIG5dbHCIoDkECFzWrotDoqDi8KkCFx2TG4QT0E+86up/32eXhWWSX/XU65nZ7RVFpyfnLyN//qfnh81P8f9eOwQIAAQAAgABgABAADC34WfEtef0d1fXQx+f/fFQ9e8ffZ/BCoBTIBAACAAEAAIAAcDkup/hZuf8o8/xW8vuI/S+T2AFwCkQCAAEAAIAAYAAYHLNZ7TRnN8cf2zRPkLrfQIrAE6BQAAgABAACAAEAJOrPoM15+/bxbdPqff/+vgl9f7W+wRWAJwCgQBAACAAEAAIACaXnrH2Pud/8/5d8fW/P39P/QPOzvmzet8nsALgFAgEAAIAAYAAQAAwuV30B2p/D29Wds6/+j5BVnbOnxX9fkb7BFYAnAKBAEAAIAAQAAgAJhdeS936en9z/rqi+wVaz/kj2fsFrAA4BQIBgABAACAAEABMbtf7BzTnL6v93J/R9wmsACAAEAAIAAQAAgABsLjN9/jW1fr5/K213ieI7hewAuAUCAQAAgABgABAADC53eoHoPfv0Z19H+HP42Px9bdnZ6n3WwFAACAAEAAIAAQAAmBxw+8D1J6T176effQ5f/b4RHP+9PvvrQAgABAACAAEAAIAAbC05vsAo8/xVxddj//h+9fi67eXN8XX3Q8AToFAACAAEAAIAAQAKc33AWaf089+vX/16/mz73c/AAgABAACAAGAAEAArG3nEOSMPuevfT3+RfDv+34AcAoEAgABgABAACAAqGqL/sDpyflL6fW7q+upD1Dvc/7W91NEx6f259sfD8XXn54fNisACAAEAAIAAYAAEAAsbPn7AVrP+bNz8trX02ef21P781sBQAAgABAACAAEAAKAovT9AJHW9wv4HuK6x6/19f4R9wOAAEAAIAAQAAgABMDiwvsBojlqdp9g9efutL6ef/Tn+0e/n1YAEAAIAAQAAgABgABY3Fb7H2j9/QLZfQbX+/f9fH8rAAgABAACAAGAAEAAUFT9+wGiOe7+eKi6T5CdY0dz8tvLm+Lrra/nb/18/8/3P1K/H1YAEAAIAAQAAgABgAAgZev9A47+/QSjq/18fisACAAEAAIAAYAAQABQ1Tb6fyC7TxCJ9hF6f75/dD1+Vu9zfisACAAEAAIAAYAAQAAsbnMIymrvM9Q2+pzeCgACAAGAAEAAIAAQAKT8A4DWDZ7PsQOrAAAAAElFTkSuQmCC">
 <meta name="description" content="Kraal Curation 2026: Die Grond Onthou / The Land Remembers. A week of film, theatre, installations and local talent in Kharkams, Namaqualand.">
@@ -316,11 +317,6 @@ a.wa { text-decoration: none; }
 }
 .home-task-group:last-child > a > svg { width: 23px; height: 23px; }
 
-.home-taskbar.has-soundtrack { grid-template-columns: auto minmax(0, 1fr) auto; }
-.home-taskbar .soundtrack-toggle { min-width: 44px; padding: 0 8px; }
-.home-taskbar .soundtrack-toggle svg { margin-inline: auto; }
-.home-taskbar .soundtrack-toggle:focus-visible { outline: 2px solid #401f71; outline-offset: -4px; }
-
 /* ---------- Taskbar footer ---------- */
 .site-copyright { padding-block: 6px max(6px, env(safe-area-inset-bottom, 0px)); text-align: center; font-size: .75rem; }
 .taskbar {
@@ -463,12 +459,6 @@ a.btn95 { text-decoration: none; }
 </style>
 </head>
 <body>
-<audio id="site-soundtrack" src="audio/campfire.mp3" preload="auto" loop hidden></audio>
-<script>
-const soundtrack = document.getElementById('site-soundtrack');
-soundtrack.volume = 0.6;
-soundtrack.autoplay = true;
-</script>
 <!-- ============ PAGE 1 · HOME DESKTOP ============ -->
 <div class="home-desktop">
 <section id="home" class="desk desk-home" aria-label="Home">
@@ -560,7 +550,6 @@ soundtrack.autoplay = true;
         </svg></a>
     </div>
   </div>
-  <button class="btn95 soundtrack-toggle" id="soundtrack-toggle" type="button" aria-label="Pause soundtrack" title="Pause soundtrack" hidden><span data-g="sound" aria-hidden="true"></span></button>
 </nav>
 </div>
 
@@ -1589,47 +1578,6 @@ wallpaper('bg-sub', 'images/desktop-subscribe.jpg', paintSub);
 paintGlyphs(); fillSlots();
 const homeTaskbar = document.getElementById('home-taskbar');
 
-const soundtrackToggle = document.getElementById('soundtrack-toggle');
-const soundtrackRetryEvents = ['pointerdown', 'touchend', 'keydown', 'click'];
-
-function trySoundtrack(event) {
-  if (event && !event.isTrusted) return;
-  soundtrack.play().catch(() => {});
-}
-function stopSoundtrackRetry() {
-  for (const eventName of soundtrackRetryEvents) document.removeEventListener(eventName, trySoundtrack, true);
-}
-function updateSoundtrackToggle() {
-  const label = soundtrack.paused ? 'Resume soundtrack' : 'Pause soundtrack';
-  soundtrackToggle.setAttribute('aria-label', label);
-  soundtrackToggle.title = label;
-}
-function showSoundtrackToggle() {
-  stopSoundtrackRetry();
-  updateSoundtrackToggle();
-  homeTaskbar.classList.add('has-soundtrack');
-  soundtrackToggle.hidden = false;
-}
-
-soundtrack.addEventListener('playing', showSoundtrackToggle);
-soundtrack.addEventListener('pause', updateSoundtrackToggle);
-soundtrack.addEventListener('error', stopSoundtrackRetry);
-soundtrackToggle.addEventListener('click', () => {
-  if (!soundtrack.paused) {
-    soundtrack.pause();
-    return;
-  }
-  trySoundtrack();
-});
-
-if (soundtrack.currentTime > 0) {
-  showSoundtrackToggle();
-} else {
-  for (const eventName of soundtrackRetryEvents) {
-    document.addEventListener(eventName, trySoundtrack, { capture: true, passive: true });
-  }
-  trySoundtrack();
-}
 function updateTaskbarSpace() {
   const height = Math.ceil(homeTaskbar.getBoundingClientRect().height);
   document.documentElement.style.setProperty('--site-taskbar-height', height + 'px');
@@ -1660,6 +1608,21 @@ homeTaskbar.addEventListener('click', event => {
 });
 window.addEventListener('hashchange', followTaskbarLink);
 followTaskbarLink();
+</script>
+<audio id="bgm" src="audio/campfire.mp3" loop muted autoplay playsinline preload="auto"></audio>
+<script>
+(function () {
+  const a = document.getElementById('bgm');
+  a.volume = 0.6;
+  a.play().catch(() => {});
+  const evts = ['pointerdown', 'mousedown', 'touchend', 'keydown', 'click'];
+  function unlock() {
+    a.muted = false;
+    a.play().catch(() => {});
+    evts.forEach(e => removeEventListener(e, unlock, true));
+  }
+  evts.forEach(e => addEventListener(e, unlock, true));
+})();
 </script>
 </body>
 </html>
