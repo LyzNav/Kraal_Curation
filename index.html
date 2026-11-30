@@ -361,10 +361,9 @@ a.btn95 { text-decoration: none; }
 /* Lineup: white page, everything inside scrollable windows */
 .lu { max-width: 1280px; margin-inline: auto; padding-block: 26px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; container: lineup / inline-size; }
 .lu > .chrome { min-width: 0; }
-/* Keep each window's original desktop width inside the single column. */
+/* Use Program's existing desktop width for both windows. */
 @container lineup (min-width: 868px) {
-  .lu > [aria-labelledby="sum-t"] { width: calc((100% - 24px) * .42); }
-  .lu > [aria-labelledby="prog-t"] { width: calc((100% - 24px) * .58); }
+  .lu > .chrome { width: calc((100% - 24px) * .58); justify-self: center; }
 }
 .scrollbox { overflow-y: auto; overscroll-behavior: contain; }
 .scrollbox::-webkit-scrollbar { width: 16px; }
