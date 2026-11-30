@@ -1078,7 +1078,7 @@ function profileDocument(title, paragraphs, { portrait = '', lead = '', footer =
 }
 
 const programmeFiles = [...document.querySelectorAll('.progbox > .lu-sec')].map(day => {
-  const title = `${day.querySelector('h3 .when').textContent}.txt`;
+  const name = `${day.querySelector('h3 .when').textContent}.txt`;
   const lines = [...day.querySelectorAll('.txt > .ent')].flatMap(entry => {
     const time = entry.querySelector('b')?.textContent;
     const item = entry.querySelector('span:not(.note)').textContent;
@@ -1086,20 +1086,15 @@ const programmeFiles = [...document.querySelectorAll('.progbox > .lu-sec')].map(
     const line = time ? `${time} | ${item}` : item;
     return note ? [line, note.textContent] : [line];
   });
-  return [`programme-day:${day.id}`, { t: title, g: 'file:txt', w: 600, body: () => profileDocument(title, lines) }];
+  if (lines.at(-1)?.trim() !== 'END OF DAY') lines.push('END OF DAY');
+  return [`programme-day:${day.id}`, { name, t: name.toUpperCase(), g: 'file:txt', w: 600, body: () => profileDocument(name, lines) }];
 });
 
 const WINS = {
   program: { t: 'Program', g: 'folder', w: 440, body: () => `
     <ul class="rows well">
-      ${fileRow('folder', 'Sat, 12 Dec 2026', '', '#s-opening')}
-      ${fileRow('folder', 'Mon, 14 Dec 2026', '', '#s-14-dec')}
-      ${fileRow('folder', 'Tue, 15 Dec 2026', '', '#s-15-dec')}
-      ${fileRow('folder', 'Wed, 16 Dec 2026', '', '#s-16-dec')}
-      ${fileRow('folder', 'Thu, 17 Dec 2026', '', '#s-17-dec')}
-      ${fileRow('folder', 'Fri, 18 Dec 2026', '', '#s-18-dec')}
-      ${programmeFiles.map(([key, file]) => openRow(file.g, esc(file.t), '', key)).join('')}
-    </ul>`, status: `${6 + programmeFiles.length} object(s)` },
+      ${programmeFiles.map(([key, file]) => openRow(file.g, esc(file.name), '', key)).join('')}
+    </ul>`, status: `${programmeFiles.length} object(s)` },
   ...Object.fromEntries(programmeFiles),
   explore: { t: 'Explore', g: 'globe', w: 480, body: () => `
     <div class="addr"><span>Address</span><input class="field95" id="addr" value="kraal://explore" readonly aria-label="Address"></div>
