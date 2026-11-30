@@ -1056,12 +1056,38 @@ document.getElementById('crew').innerHTML = CREW.map((g, gi) => `
 
 /* ---------------- Windows ---------------- */
 const fileRow = (g, label, when, go) => `<li><a href="${go}" data-close><span class="mini" data-g="${g}"></span>${label}<span class="when">${when}</span></a></li>`;
-const crewRows = h => { const gi = CREW.findIndex(g => g.h === h); return gi < 0 ? '' : CREW[gi].people.map((p, i) => `<li><button data-person="${gi}-${i}"><span class="mini" data-g="folder"></span>${esc(p.n)}<span class="when">${esc(p.r.split(' · ')[0])}</span></button></li>`).join(''); };
-const openRow = (g, label, when, win) => `<li><button data-open="${win}"><span class="mini" data-g="${g}"></span>${label}<span class="when">${when}</span></button></li>`;
+const buttonRow = (g, label, when, attr, key) => `<li><button ${attr}="${key}"><span class="mini" data-g="${g}"></span>${label}<span class="when">${when}</span></button></li>`;
+const crewRows = h => { const gi = CREW.findIndex(g => g.h === h); return gi < 0 ? '' : CREW[gi].people.map((p, i) => buttonRow('folder', esc(p.n), esc(p.r.split(' · ')[0]), 'data-person', `${gi}-${i}`)).join(''); };
+const openRow = (g, label, when, win) => buttonRow(g, label, when, 'data-open', win);
 const linkBtn = (key, label, cls) => `<a class="btn95${cls ? ' ' + cls : ''}" data-link="${key}" href="${esc(LINKS[key] || LINKS.webtickets)}" target="_blank" rel="noopener">${label}</a>`;
 const ticketBtns = () => `<div class="tk-btns">${linkBtn('webtickets', 'Buy tickets on Webtickets', 'default')}${linkBtn('donate', 'Donate a festival pass')}</div>`;
 const thumb = (src, cap, cls) => `<button class="thumb${cls ? ' ' + cls : ''}" data-view="${esc(src)}" data-cap="${esc(cap)}" aria-label="Enlarge photo: ${esc(cap)}"><span class="slot" data-src="${esc(src)}" data-alt="${esc(cap)}"></span></button>`;
 const driveId = u => ((u || '').match(/folders\/([\w-]+)/) || [])[1];
+
+function profileDocument(title, paragraphs, { portrait = '', lead = '', footer = '' } = {}) {
+  return `
+    <div class="prof">
+      ${portrait}
+      <div class="doc"${portrait ? '' : ' style="grid-column: 1 / -1"'}>
+        <h3>${esc(title)}</h3>
+        ${lead}
+        ${paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}
+        ${footer}
+      </div>
+    </div>`;
+}
+
+const programmeFiles = [...document.querySelectorAll('.progbox > .lu-sec')].map(day => {
+  const title = `${day.querySelector('h3 .when').textContent}.txt`;
+  const lines = [...day.querySelectorAll('.txt > .ent')].flatMap(entry => {
+    const time = entry.querySelector('b')?.textContent;
+    const item = entry.querySelector('span:not(.note)').textContent;
+    const note = entry.querySelector('.note');
+    const line = time ? `${time} | ${item}` : item;
+    return note ? [line, note.textContent] : [line];
+  });
+  return [`programme-day:${day.id}`, { t: title, g: 'file:txt', w: 600, body: () => profileDocument(title, lines) }];
+});
 
 const WINS = {
   program: { t: 'Program', g: 'folder', w: 440, body: () => `
@@ -1072,7 +1098,9 @@ const WINS = {
       ${fileRow('folder', 'Wed, 16 Dec 2026', '', '#s-16-dec')}
       ${fileRow('folder', 'Thu, 17 Dec 2026', '', '#s-17-dec')}
       ${fileRow('folder', 'Fri, 18 Dec 2026', '', '#s-18-dec')}
-    </ul>`, status: '6 object(s)' },
+      ${programmeFiles.map(([key, file]) => openRow(file.g, esc(file.t), '', key)).join('')}
+    </ul>`, status: `${6 + programmeFiles.length} object(s)` },
+  ...Object.fromEntries(programmeFiles),
   explore: { t: 'Explore', g: 'globe', w: 480, body: () => `
     <div class="addr"><span>Address</span><input class="field95" id="addr" value="kraal://explore" readonly aria-label="Address"></div>
     <div class="doc">
@@ -1187,16 +1215,14 @@ function openViewer(src, cap, fb) {
 function openPerson(key) {
   const [g, i] = key.split('-').map(Number), p = CREW[g] && CREW[g].people[i];
   if (!p) return;
-  openWin('person:' + key, { t: p.n, g: 'picture', w: 600, status: p.r, body: () => `
-    <div class="prof">
-      <div class="ph well"><div class="slot" data-src="${esc(p.img || `images/people/${slug(p.n)}.jpg`)}" data-alt="${esc(p.n)}"></div></div>
-      <div class="doc">
-        <h3>${esc(p.n)}</h3>
-        <p><b>${esc(p.r)}</b></p>
-        ${(p.bio || 'Bio coming soon.').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}
-        ${p.link ? `<p><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Portfolio')} →</a></p>` : ''}
-      </div>
-    </div>` });
+  openWin('person:' + key, {
+    t: p.n, g: 'picture', w: 600, status: p.r,
+    body: () => profileDocument(p.n, (p.bio || 'Bio coming soon.').split(/\n\n+/), {
+      portrait: `<div class="ph well"><div class="slot" data-src="${esc(p.img || `images/people/${slug(p.n)}.jpg`)}" data-alt="${esc(p.n)}"></div></div>`,
+      lead: `<p><b>${esc(p.r)}</b></p>`,
+      footer: p.link ? `<p><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Portfolio')} →</a></p>` : ''
+    })
+  });
 }
 
 /* Kraal Stories slideshow: shows images/slideshow/01.jpg, 02.jpg … (up to 40) in order */
