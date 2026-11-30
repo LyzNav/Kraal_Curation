@@ -359,9 +359,13 @@ a.btn95 { text-decoration: none; }
 .soonnote { font-size: .9rem; background: #fff6c9; border: 1px dashed #8a6d00; padding: 4px 8px; justify-self: start; }
 
 /* Lineup: white page, everything inside scrollable windows */
-.lu { max-width: 1280px; margin-inline: auto; padding-block: 26px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 24px; align-items: start; }
-@media (min-width: 900px) { .lu { grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); } }
+.lu { max-width: 1280px; margin-inline: auto; padding-block: 26px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; container: lineup / inline-size; }
 .lu > .chrome { min-width: 0; }
+/* Keep each window's original desktop width inside the single column. */
+@container lineup (min-width: 868px) {
+  .lu > [aria-labelledby="sum-t"] { width: calc((100% - 24px) * .42); }
+  .lu > [aria-labelledby="prog-t"] { width: calc((100% - 24px) * .58); }
+}
 .scrollbox { overflow-y: auto; overscroll-behavior: contain; }
 .scrollbox::-webkit-scrollbar { width: 16px; }
 .scrollbox::-webkit-scrollbar-track { background: repeating-conic-gradient(#c3c3c3 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
@@ -392,7 +396,7 @@ a.btn95 { text-decoration: none; }
 .thumb.fill { aspect-ratio: auto; height: 100%; border: 0; }
 .thumb.poster { aspect-ratio: 990 / 1400; }
 .thumb.poster .slot img { object-position: 50% 50%; }
-.lu-extras { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 12px 28px; }
+.lu-extras { grid-column: 1 / -1; margin-block-start: 4px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 12px 28px; }
 @media (max-width: 860px) {
   .progbox { height: 72vh; }
   .lu-extras { justify-content: flex-start; }
