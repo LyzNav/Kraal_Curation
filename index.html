@@ -1053,7 +1053,7 @@ document.getElementById('crew').innerHTML = CREW.map((g, gi) => `
         <button class="pic-btn" data-person="${gi}-${i}" aria-label="About ${esc(p.n)}">
           <span class="pic"><span class="slot" data-src="${esc(p.img || `images/people/${slug(p.n)}.jpg`)}" data-alt="${esc(p.n)}"></span><span class="over"><span>${esc(excerpt(p.bio))}<b>Read more →</b></span></span></span>
         </button>
-        ${g.h === 'artists in focus' ? '<span>Artist in Focus</span>' : `<b>${esc(p.n)}</b><span>${esc(p.r)}</span>`}
+        <b>${esc(p.n)}</b><span>${g.h === 'artists in focus' ? 'Artist in Focus' : esc(p.r)}</span>
       </li>`).join('')}
     ${g.people.length ? `</ul>` : ''}
   </section>`).join('');
