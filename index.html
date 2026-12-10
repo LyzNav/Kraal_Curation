@@ -264,6 +264,7 @@ a.wa { text-decoration: none; }
 .card .pic { aspect-ratio: 205 / 273; overflow: hidden; background: var(--sky-b); border: 2px solid #000; box-shadow: 4px 4px 0 #000; }
 .card b { font-family: var(--f-type); font-size: 1rem; line-height: 1.25; }
 .card span { font-family: var(--f-type); font-size: .9rem; color: #333; line-height: 1.3; }
+.card > b, .card > span { text-align: center; }
 .card.tbc b { color: #555; }
 .thanks .cards { gap: 28px 64px; }
 .thanks .card:nth-child(even) { margin-top: 64px; }
@@ -427,7 +428,12 @@ a.btn95 { text-decoration: none; }
 .prof { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
 .prof .ph { aspect-ratio: 205 / 273; overflow: hidden; }
 .prof .doc { font-size: .92rem; }
-@media (max-width: 520px) { .prof { grid-template-columns: minmax(0, 1fr); } .prof .ph { max-width: 180px; } }
+@media (max-width: 520px) {
+  .prof { grid-template-columns: minmax(0, 1fr); }
+  .prof > .ph { width: min(180px, 100%); justify-self: center; }
+  .prof > .ph + .doc > h3,
+  .prof > .ph + .doc > h3 + p { text-align: center; }
+}
 
 /* Kraal Stories slideshow */
 .player .screen .ks-slide { position: absolute; inset: 0; }
