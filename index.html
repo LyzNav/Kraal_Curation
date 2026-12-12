@@ -1344,7 +1344,11 @@ function tick() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
   const today = Date.UTC(+parts.slice(0, 4), +parts.slice(5, 7) - 1, +parts.slice(8, 10));
   const days = Math.round((Date.UTC(2026, 11, 12) - today) / 86400000);
-  document.getElementById('countdown').textContent = days > 1 ? `${days} days to opening` : days === 1 ? '1 day to opening' : days >= -6 ? 'On now in Kharkams' : 'Thank you, Kharkams';
+  document.getElementById('countdown').textContent = days > 1 ? `${days} days to opening`
+    : days === 1 ? '1 day to opening'
+    : days === 0 ? 'Opening at 15h00'
+    : days >= -6 ? 'On now in Kharkams'
+    : 'Thank you, Kharkams';
 }
 tick(); setInterval(tick, 30000);
 
