@@ -774,7 +774,7 @@ a.btn95 { text-decoration: none; }
     </ul>
   </div>
   <div class="task-mid">Die Grond Onthou / The Land Remembers · 12–18 Dec 2026 · Kharkams, Namaqualand</div>
-  <div class="tray"><span id="countdown"></span><span id="clock"></span></div>
+  <div class="tray"><span id="countdown"></span></div>
 </footer>
 <p class="site-copyright gutter">© 2026 Kraal Curation . All rights reserved.</p>
 
@@ -1339,8 +1339,6 @@ startMenu.addEventListener('click', e => { if (e.target.closest('a')) toggleStar
 document.addEventListener('click', e => { if (!startMenu.hidden && !e.target.closest('#startmenu')) toggleStart(false); });
 function tick() {
   const now = new Date();
-  const fmt = new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', hour: '2-digit', minute: '2-digit', hour12: false });
-  document.getElementById('clock').textContent = fmt.format(now);
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
   const today = Date.UTC(+parts.slice(0, 4), +parts.slice(5, 7) - 1, +parts.slice(8, 10));
   const days = Math.round((Date.UTC(2026, 11, 12) - today) / 86400000);
