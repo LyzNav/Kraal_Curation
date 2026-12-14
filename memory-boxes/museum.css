@@ -1,0 +1,33 @@
+.memory-boxes,
+.memory-boxes__panel {
+  min-width: 0;
+}
+
+.memory-boxes__panel,
+.memory-boxes__form {
+  display: grid;
+  gap: 12px;
+}
+
+.memory-boxes__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.memory-boxes__form input {
+  flex: 1 1 12rem;
+}
+
+.memory-boxes__page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.memory-boxes__panel > [data-back],
+.memory-boxes__panel > [data-protected-download] {
+  justify-self: start;
+}
