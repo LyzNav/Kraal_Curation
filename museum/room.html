@@ -37,8 +37,27 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 @media (hover:none) and (pointer:coarse){#pr{bottom:160px}}
 
 #hint{pointer-events:none;max-width:calc(100% - 175px);line-height:1.25}
-#reset,.tag{position:absolute;background:var(--win);color:var(--ink);font:600 15px 'Pixelify Sans',monospace;border:2px solid #25162b;box-shadow:2px 3px #23162c99;cursor:pointer}
-#reset{right:10px;top:10px;padding:7px 10px}
+#reset,#photos,.tag{position:absolute;background:var(--win);color:var(--ink);font:600 15px 'Pixelify Sans',monospace;border:2px solid #25162b;box-shadow:2px 3px #23162c99;cursor:pointer}
+#reset,#photos{right:10px;top:10px;padding:7px 10px;min-width:118px}
+#photos{top:53px;z-index:2}
+#photos:hover,#photos:focus-visible{background:#ffda78;outline:2px solid white}
+#projection{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#mounted{position:absolute;top:50%;left:50%;width:1500px;height:1000px;padding:33px;transform-origin:0 0}
+.prints{box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.45% 1%;padding:2.2%;background:
+ repeating-linear-gradient(179deg,#2e120d33 0px,transparent 1px 4px,#fed59820 5px,transparent 6px 9px),
+ linear-gradient(112deg,#67361e,#a86638 27%,#754023 54%,#a66232 85%,#60331e);
+ border:2px solid #412013;box-shadow:inset 0 0 0 2px #d49557,inset 0 0 0 5px #623119,0 5px 14px #0008}
+.prints button,#mounted>div{display:block;box-sizing:border-box;background:#fcf2d9;padding:3%;width:100%;height:100%;min-width:0;min-height:0;border:0;box-shadow:0 1px 4px 1px #260f07aa;cursor:zoom-in}
+.prints img{display:block;width:100%;height:100%;object-fit:cover}
+#gallery{position:absolute;inset:0;z-index:7;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:10px;padding:10px;background:#160f19ee;container-type:size;color:#ffedcd}
+#gallery [hidden],#gallery[hidden]{display:none}
+#collection{width:min(100cqw, calc(150cqh - 78px));aspect-ratio:3/2;padding:min(2.2cqw, calc(3.3cqh - 1.716px))}
+#collection button:is(:hover,:focus-visible){outline:3px solid #ffc050;outline-offset:1px}
+#largePrint{width:100%;height:100%;min-height:0;object-fit:contain}
+#gallery nav{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:14px}
+#gallery nav button{min-height:38px;cursor:pointer;font:inherit;font-weight:bold;padding:4px 10px;color:var(--ink);background:var(--win);border:2px solid #25162b;box-shadow:2px 2px 0 #000}
+#gallery nav button:is(:hover,:focus-visible){background:#ffda78;outline:2px solid #fff}
+@container (max-width:420px){#gallery nav{font-size:13px;gap:5px}#gallery nav button{padding:4px 7px}#collection{box-shadow:inset 0 0 0 1px #d49557,0 4px 9px #0008}}
 .tag{left:0;top:0;transform:translate(-50%,-50%);padding:4px 8px;line-height:1.1;white-space:nowrap;text-align:center;background:#fff2cf;min-height:32px}
 .tag small{display:block;font-size:.82em}
 .tag:focus-visible,.tag:hover,#reset:hover{background:#ffda78;outline:2px solid #fff}
@@ -49,14 +68,27 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 #fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:14px;color:var(--cream)}
 #fallback[hidden]{display:none}
 #fallback button{position:static;transform:none;margin:4px}
-@media(max-width:540px){.tag{font-size:13px;padding:3px 5px}#hint{font-size:12px}#reset{font-size:13px}}
+@media(max-width:540px){.tag{font-size:13px;padding:3px 5px}#hint{font-size:12px}#reset,#photos{font-size:13px;min-width:105px}}
 @media(hover:none) and (pointer:coarse){#pr{left:10px;bottom:18px;transform:none;max-width:calc(100% - 126px);white-space:normal;font-size:13px}}
 @media(max-height:350px){#hint{display:none}.tag{font-size:12px;padding:2px 5px;min-height:24px}}
 </style></head>
 <body><div id="room">
 <canvas id="cv" aria-label="Walkable 3D room. Use the arrow keys to move."></canvas>
+<div id="projection" aria-hidden="true"><div class="prints" id="mounted" inert></div></div>
 <div id="hint">Choose a box on the quilt. Use arrows to walk, drag to look and scroll to zoom.</div>
 <button id="reset">Centre view</button>
+<button id="photos" aria-haspopup="dialog">Photo wall</button>
+<div id="gallery" role="dialog" aria-modal="true" aria-label="Photo wall" hidden>
+  <div class="prints" id="collection"></div>
+  <img id="largePrint" alt="" hidden>
+  <nav aria-label="Photograph controls">
+    <button id="allPrints">All photos</button>
+    <button id="prevPrint" aria-label="Previous photograph">←</button>
+    <span id="number" aria-live="polite"></span>
+    <button id="nextPrint" aria-label="Next photograph">→</button>
+    <button id="exitGallery">Close</button>
+  </nav>
+</div>
 <div id="tags"></div><div id="fallback" hidden></div>
 <div id="dlg" role="dialog" aria-labelledby="dt" hidden><div id="dh"><span id="dt"></span><button id="x" aria-label="Close">x</button></div><div id="db"></div></div>
 <button id="pr" hidden></button>
@@ -90,8 +122,71 @@ function fallback(){
   panel.hidden=false;
   panel.textContent='The 3D room is unavailable. Choose a family box below.';
   for(const f of families)panel.append(label(f));
-  for(const id of ['tags','reset','pr','hint','js','cv'])document.getElementById(id).style.display='none';
+  for(const id of ['tags','reset','pr','hint','js','cv','projection'])document.getElementById(id).style.display='none';
 }
+const gallery=document.getElementById('gallery'),collection=document.getElementById('collection'),
+  full=document.getElementById('largePrint'),photos=document.getElementById('photos'),
+  prev=document.getElementById('prevPrint'),next=document.getElementById('nextPrint'),
+  all=document.getElementById('allPrints'),exitGallery=document.getElementById('exitGallery');
+const prints=[
+ ['Two men with a cart of firewood', '48% 50%'],
+ ['Homes and parked cars on a hillside'],
+ ['Playground under a cloudy sky'],
+ ['Man in a brown hat standing in a blue doorway','50% 25%'],
+ ['Yellow bakkie beside a corrugated shed'],
+ ['House framed by trees'],
+ ['Man in a blue jacket beside a vine','50% 27%'],
+ ['Red truck on the road','65% 50%'],
+ ['Person in a yellow hoodie sewing white fabric','50% 70%'],
+ ['Dishes and a bowl by a red curtain','50% 66%'],
+ ['Bottles on a shelf behind railings'],
+ ['Tyre among grass and wildflowers','50% 54%'],
+ ['White lichen on orange rocks','50% 62%'],
+ ['Woman with blond hair in sunlight','50% 39%'],
+ ['Bearded man in a navy cap','50% 34%'],
+ ['Men and stacked white chairs by a bakkie','50% 28%'],
+ ['Man seated outside a sunlit building','64% 50%'],
+ ['Dog walking past six young people on a shop step','48% 50%'],
+ ['Woman in black outside a shop','50% 49%'],
+ ['Man walking down a dirt road','15% 50%']
+];
+let printIndex=0;
+prints.forEach(([alt,position],i)=>{
+  const b=document.createElement('button'),img=new Image();
+  img.alt=alt;img.src='./wall-'+String(i+1).padStart(2,'0')+'.webp';
+  img.style.objectPosition=position||'center';
+  b.append(img);b.onclick=()=>showPrint(i);collection.append(b);
+  const inset=document.createElement('div');inset.append(img.cloneNode());document.getElementById('mounted').append(inset);
+});
+function showPrint(index){
+  const overview=index===undefined;
+  gallery.hidden=false;
+  collection.hidden=!overview;full.hidden=prev.hidden=next.hidden=all.hidden=overview;
+  if(!overview){
+    printIndex=(index+prints.length)%prints.length;
+    full.src=collection.children[printIndex].firstChild.src;
+    full.alt=prints[printIndex][0];
+    if(!gallery.contains(document.activeElement)||collection.contains(document.activeElement))all.focus();
+  }else collection.children[printIndex].focus({preventScroll:true});
+  document.getElementById('number').textContent=overview?'Photo wall':(printIndex+1)+' / '+prints.length;
+}
+function leaveGallery(){gallery.hidden=true;photos.focus({preventScroll:true})}
+photos.onclick=all.onclick=()=>showPrint();
+prev.onclick=()=>showPrint(printIndex-1);
+next.onclick=()=>showPrint(printIndex+1);
+exitGallery.onclick=leaveGallery;
+addEventListener('keydown',e=>{
+  if(gallery.hidden)return;
+  e.stopImmediatePropagation();
+  if(e.key==='Escape'){e.preventDefault();if(full.hidden)leaveGallery();else showPrint()}
+  else if(!full.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();showPrint(printIndex+(e.key==='ArrowLeft'?-1:1))
+  }else if(e.key==='Tab'){
+    const first=full.hidden?collection.firstChild:all;
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();exitGallery.focus()}
+    else if(!e.shiftKey&&document.activeElement===exitGallery){e.preventDefault();first.focus()}
+  }
+});
 try { startRoom(); } catch(error) { console.error(error); fallback(); }
 function startRoom(){
 const T=THREE,$=s=>document.querySelector(s),root=$('#room'),cv=$('#cv');
@@ -147,12 +242,21 @@ Cy(.24,.02,-2.2,.78,-3,dark);Cy(.11,.1,-2.2,.84,-3,dark,.1);Cy(.112,.025,-2.2,.8
 const nb=tex(32,48,g=>{g.fillStyle='#f4f4f8';g.fillRect(0,0,32,48);g.fillStyle='#9fb0d8';for(let y=4;y<48;y+=3)g.fillRect(0,y,32,1);g.fillStyle='#2a2a3a';for(let y=24;y<48;y+=3)g.fillRect(3,y-1,6+R()*20|0,1);g.fillRect(0,22,32,2)});
 Pl(.22,.33,-.95,.767,-3,0,LM(nb),-PI/2);Bx(.14,.012,.012,-.7,.77,-2.9,dark);
 
-// W wall: clothesline photo exhibit
-const SK=['#79a8e8','#e8a878','#8fc0d8','#b08ac0'],GR=['#c9a067','#8a6a4a','#7a9a5a','#d0b080'];
-const ph=i=>tex(40,30,g=>{if(i%4==1){g.fillStyle='#c89a60';g.fillRect(0,0,40,30);g.fillStyle='#8a5a3a';g.beginPath();g.arc(20,13,8,0,7);g.fill();g.fillStyle=i%2?'#e8e0d0':'#3a4a7a';g.fillRect(8,22,24,8);g.fillStyle='#2a1c14';g.fillRect(12,3,16,5)}else{g.fillStyle=SK[i%4];g.fillRect(0,0,40,17);g.fillStyle=GR[(i+1)%4];g.fillRect(0,17,40,13);if(i%3==0){g.fillStyle='#f4efe6';g.fillRect(6,8,20,14);g.fillStyle='#4a6a8a';g.fillRect(18,12,5,5)}g.fillStyle=['#2a3a6a','#b02a3c','#2a2a2a'][i%3];g.fillRect(28,14,4,10);g.fillStyle='#8a5a3a';g.fillRect(28,11,4,3)}g.strokeStyle='#f4efe6';g.lineWidth=2;g.strokeRect(1,1,38,28)});
-const wd=L(0x6b4a2c);Bx(.08,.07,3.74,-W+.05,2.62,0,wd);Bx(.08,.07,3.74,-W+.05,.72,0,wd);[-1.8,1.8].forEach(z=>{Bx(.08,1.97,.07,-W+.05,1.67,z,wd);Bx(.03,.1,.03,-W+.06,2.7,z,steel)});
-
-let k=0;[2.42,1.84,1.26].forEach(y=>{Bx(.008,.008,3.6,-W+.09,y,0,L(0xe8d8b0));for(let c=0;c<7;c++){const z=-1.5+c*.5;Pl(.42,.32,-W+.11,y-.2,z,PI/2+(R()-.5)*.1,LM(ph(k++)));Bx(.012,.05,.02,-W+.1,y-.025,z,wood)}});
+// West wall. Keep the photographs outside the low-resolution colour shader.
+Bx(.1,2.44,3.64,-W+.055,1.54,0,L(0x542b19));
+const wallSurface=Pl(3.6,2.4,-W+.11,1.54,0,PI/2,wood);
+const layer=$('#projection'),mounted=$('#mounted');
+const model=new T.Matrix4().makeTranslation(-W+.112,1.54,0)
+  .multiply(new T.Matrix4().makeRotationY(PI/2))
+  .multiply(new T.Matrix4().makeScale(.0024,-.0024,.0024))
+  .multiply(new T.Matrix4().makeTranslation(-750,-500,0));
+const transform=new T.Matrix4(),flip=new T.Matrix4().makeScale(1,-1,1);
+function projectWall(h){
+  const focal=h*.5*cam.projectionMatrix.elements[5];
+  layer.style.perspective=focal+'px';
+  transform.makeTranslation(0,0,focal).multiply(flip).multiply(cam.matrixWorldInverse).multiply(model);
+  mounted.style.transform='matrix3d('+transform.elements.join(',')+')';
+}
 
 // E wall: letter, photo sheet, trophies, shells, blue-cloth table
 const lt=tex(256,200,g=>{g.fillStyle='#e3d3b2';g.fillRect(0,0,256,200);g.fillStyle='#c9a77a';for(let i=0;i<70;i++)g.fillRect(R()*256|0,R()*200|0,3,3);g.fillStyle='#2e2620';g.textAlign='center';g.textBaseline='middle';g.font='bold 13px sans-serif';g.fillText('MEMORY BOKS',128,12);g.fillText('ONS KOMVANDAAN',128,27);g.font='11px Segoe Print,Comic Sans MS,cursive';['Hierdie ruimte is ’n klein','edelstuk van families. Elke','familie het self besluit wat','in hul boks hoort, en saam','vorm hierdie persoonlike','skatte die groter Memory Boks','van ’n gemeenskap. Teen die','mure hang foto’s wat Kwei','Shun-yu oor die verloop van','’n jaar in Kharkams geneem het.','Neem gerus jou tyd. Sit stil,','kyk na die voorwerpe en rustig','insink. Voor jy loop, nooi ons','jou uit om ’n paar woorde …'].forEach((t,i)=>g.fillText(t,128,48+i*10.8,240))});
@@ -206,13 +310,14 @@ function hit(e){
   mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
   ray.setFromCamera(mouse,cam);
   const pick=ray.intersectObjects(exhibits.map(x=>x.group),true)[0];
+  if(!pick && ray.intersectObject(wallSurface).length)return {wall:true};
   return pick && exhibits.find(x=>x.group===pick.object.parent);
 }
 function placeLabels(){
   const w=root.clientWidth, h=root.clientHeight;
   const key=[px,pz,pitch,yaw,fov,w,h,cam.position.y].join(',');
   if(placeLabels.last===key)return;
-  placeLabels.last=key;
+  placeLabels.last=key;projectWall(h);
   const used=[];
   for (const {point,button} of exhibits) {
     projected.copy(point).project(cam);
@@ -239,7 +344,7 @@ for(let i=0;i<900;i++){let x=(R()-.5)*9.4,z=(R()-.5)*6.4;if(R()<.3)z=R()<.5?-D+.
 const HS=[
 ['Windows','#9fb3e0',.2,1.6,-3.5,.2,-1.1,'Two windows with sheer blue curtains over dark blue drapes. A warm strip of light runs along the top of each.'],
 ['Desks','#a8683a',-1.6,.8,-3,-1.6,-1.1,'Wooden school desks with steel legs and maroon plastic chairs. A dark hat sits on one desk, and a spiral notebook full of handwriting lies on the next.'],
-['Photo wall','#e8a878',-5,1.67,0,-3.2,0,'Twenty-one printed photographs in three rows of seven, pegged to strings inside a rough wooden frame fixed to the wall.'],
+['Photo wall','#e8a878',-5,1.67,0,-3.2,0,'Twenty photographs in four rows of five inside a wooden frame.'],
 ['Letter','#e3d3b2',5,1.65,-.1,3.3,-.1,'Headed “Memory Boks / Ons Komvandaan”, handwritten in Afrikaans on aged paper. As far as it can be read in the video:\n\n“Hierdie ruimte is ’n klein edelstuk van families … Elke familie het self besluit wat in hul boks hoort, en saam vorm hierdie persoonlike skatte die groter Memory Boks van ’n gemeenskap.\n\nTeen die mure hang foto’s wat Kwei Shun-yu oor die verloop van ’n jaar in Kharkams geneem het. Hierdie beelde vang die stil oomblikke, die mense en die unieke gees van ons plek …\n\nNeem gerus jou tyd. Sit stil, kyk na die voorwerpe en rustig insink. Voor jy loop, nooi ons jou uit om ’n paar woorde … vir die mens wat jy oor vyf of tien jaar sal wees …”'],
 ['Trophies','#cfe8f0',5,1.1,-2.8,3.4,-1.4,'Glass awards on a crocheted granny-square blanket, beside a pink flower in a white cup.\n\nCrescent award: National Senior Certificate Examinations 2022. Northern Cape Top Performing Quintile 1 Schools. 3rd Place, KharKams Combined School.\n\nSecond award: Outstanding Performing Matric Schools per Quintile, 2022. Quintile 1, Kharkhams High.\n\nTwo laminated sheets of photographs hang on the wall above.'],
 ['Shell table','#e8892f',4.7,1,1,3.1,1.1,'Shells, glass jars, a small plant, a brass candle holder and a little orange and white cat figurine.'],
@@ -251,7 +356,7 @@ let px=.4,pz=2.35,yaw=0,pitch=-.45,tw=null,near=null,drag=0,lx=0,ly=0,fov=72,jx=
 const ky={};
 const free=(x,z)=>Math.abs(x)<W-.4&&Math.abs(z)<D-.4&&!OB.some(o=>Math.abs(x-o[0])<o[2]+.25&&Math.abs(z-o[1])<o[3]+.25);
 const go=(sx,sz,tx,tz,ty)=>{tw={x:sx,z:sz,y:Math.atan2(-(tx-sx),-(tz-sz)),p:ty!=null?Math.atan2(ty-1.6,Math.hypot(tx-sx,tz-sz)):0}};
-function open(h){if(h[0]==='Memory Boxes'){choose();return}$('#dt').textContent=h[0];$('#db').textContent=h[7];$('#dlg').hidden=false}
+function open(h){if(h[0]==='Photo wall'){showPrint();return}if(h[0]==='Memory Boxes'){choose();return}$('#dt').textContent=h[0];$('#db').textContent=h[7];$('#dlg').hidden=false}
 const close=()=>{$('#dlg').hidden=true};
 const act=()=>{if(near&&$('#dlg').hidden)open(near);else close()};
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON' && [' ','Enter'].includes(e.key))return;const n=e.key.toLowerCase();if(n.startsWith('arrow')||n===' ')e.preventDefault();ky[n]=1;tw=null;$('#hint').style.opacity=0;if(n==='e')act();if(n==='escape'){if($('#dlg').hidden)parent.postMessage({type:'kraal-exit'},'*');else close()}});
@@ -263,7 +368,7 @@ cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];drag=1;lx=e.cli
 cv.addEventListener('pointerup',e=>{
   drag=0;
   if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7){
-    const picked=hit(e);if(picked)choose(picked.family);
+    const picked=hit(e);if(picked?.wall)showPrint();else if(picked)choose(picked.family);
   }
   down=null;
 });
@@ -303,7 +408,7 @@ addEventListener('blur',()=>{for(const k of Object.keys(ky))ky[k]=0;jr();drag=0;
 cv.addEventListener('webglcontextlost',fallback);
 centre();
 const ck=new T.Clock();let tm=0;
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(ck.getDelta(),.05);tm+=dt;
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(ck.getDelta(),.05);if(!gallery.hidden)return;tm+=dt;
  const f=(ky.arrowup||ky.w?1:0)-(ky.arrowdown||ky.s?1:0)-dz(jy),s=(ky.d?1:0)-(ky.a?1:0),zi=(ky['=']||ky['+']?1:0)-(ky['-']?1:0);if(zi)zm(-zi*40*dt);
  yaw+=((ky.arrowleft?1:0)-(ky.arrowright?1:0)-dz(jx))*1.8*dt;
  const mv=f||s;
