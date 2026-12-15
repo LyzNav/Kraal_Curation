@@ -465,6 +465,14 @@ a.btn95 { text-decoration: none; }
 @media (min-width: 761px) { .desk-sub { min-height: 780px; } .desk-sub .dialog-dock { top: 36%; } }
 /* Tickets write-up on the last desktop */
 .sub-win .wb p { font-size: .95rem; line-height: 1.5; }
+.review-list a { padding: 10px 8px; }
+.review-list .review-info { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.review-list small { font-size: .9rem; }
+.doc.review { padding: clamp(14px, 4vw, 30px); font-size: 1rem; line-height: 1.6; gap: 1em; overflow-wrap: anywhere; }
+.doc.review h3 { font: 700 clamp(1.35rem, 4vw, 1.85rem)/1.2 var(--f-type); text-transform: none; letter-spacing: normal; }
+.review-by { color: var(--purple); }
+.review-verse { border-left: 3px solid var(--purple); padding-left: 1em; }
+.review-back { justify-self: start; }
 </style>
 </head>
 <body>
@@ -1107,6 +1115,56 @@ const programmeFiles = [...document.querySelectorAll('.progbox > .lu-sec')].map(
   return [`programme-day:${day.id}`, { name, t: name.toUpperCase(), g: 'file:txt', w: 600, body: () => profileDocument(name, lines) }];
 });
 
+const REVIEWS = [
+  {
+    id: 'review-die-lyf-onthou',
+    subject: "Die lyf onthou",
+    title: "Om te kuns in Kharkams is meer as net ‘n show. – Gaan ons aanhou?",
+    author: "Miché C. van Wyk",
+    content: `
+        <h3>Om te kuns in Kharkams is meer as net ‘n show. – Gaan ons aanhou?</h3>
+        <p><strong><em>Ons kinders is nie verlore nie, skryf Miche van Wyk, ons moet hulle net inspire.</em></strong></p>
+        <p class="review-by"><strong>Deur: Miché C. van Wyk </strong></p>
+        <p>Die Kraal Curations op Kharkams skop af met Artist in Focus, Lynette Du Plessis, wie haar kreatief met die grond kom tuis maak het. Hierdie jaar se tema, <em>Die grond onthou,</em> het Lynette en haar groep, Geniqua Yon (20), Angelique Dirkse (8) en Zelzhaan Dirkse (12) eerder interpreteer as die stories wat xhai in ons lywe herroep.</p>
+        <p>Jy stap in by die gemeenskapsaal en sien elke performer op hulle eie. Elkeen het ‘n stukkie rooi aan en die gehoor staan in ‘n halwe sirkel rondom hulle.  Besig met hulle eie ding. Of dit nou sit en skryf, water lip haal, ‘n bol in jou hand rol of tol speel is.</p>
+        <p>Dit het my laat dink aan die lewe. Die alledaagse. Hoe ons elkeen maar ons eie ding doen om te survive. Hoe ons net op ons self en dit wat ons moet doen op gefokus bly.</p>
+        <p>Die lewe in Namakwaland dalk?</p>
+        <p>Wanneer Lynette die tol kap en dit begin spin dan shift almal se fokus daarheen. Die audience se nuuskierigheid oor die tol bring hulle bymekaar en vorm die ensemble. Dan begin hulle saam dans. Die beweging is nes die van die tol se spin, lig en vloeibaar met oomblikke van harde impak. Dit simboliseer labour. Die harde werk maar ook die slag wat mens weer verder laat spin in die lewe. Die hupstoot wat weer moed en hoop bring om aan te hou en uit te hou. Ons laat dans. Uiting gee van wat ons binne bêre.</p>
+        <p>Die stuk vra, wie manipulate die tol?</p>
+        <p>En wanneer surrender ons?</p>
+        <p>Mens kan nie help om dieper in die performance te kyk nie. Die werk wat met die kinders gedoen is, bring hoop. Ons kinders is nie verlore nie. Ons moet hulle net inspire. In die geval, met dans. Om te kuns in Kharkams is meer as net ‘n show. Die kinders was raak gesien. ‘n Geleentheid gegee. Hulle het iewers belong. Hulle kon vir eens ook net kind wees en kon spin met die wind.</p>
+        <p>Die gehoor word dan na buite geskuif. En die tolle word gekap en gespin. Lynette wys ons in haar solo die gevoel van oorgee. Met soveel oortuiging los sy die gevoel van ‘n warrelwind maar ook die kinderlike speel-geit. Hoe die lewe sy gang gaan. Soms is dit stadig en dan weer vinnig. Die tol sal aanhou spin en jy moet kan by hou.</p>
+        <p>Lynette beskryf die ervaring van die produksie as volg, “Om te wees in ‘n ander tipe droomwêreld van dans en geselskap en te deel met mekaar.”. Dis die verkenning van moontlikhede. Want as jy nie iets probreer nie hoe sal jy weet jy hou van dit en dat dit haalbaar is? Geniqua sê weer dat dit vir haar lekker was om deel te wees van die groep en so die jonger sussies “help build their confidence”.</p>
+        <p><em>Die lyf onthou</em>, vra ons wat sal ons doen as ons van die tou los kom? Gaan ons dans net die een keer? Of sal ons terugkom vir nog moed, nog hoop en aanhou spin en space opneem in plekke waarvan ons net kan droom.</p>`
+  },
+  {
+    id: 'review-variasies-op-n-tema',
+    subject: "Variasies op ‘n tema",
+    title: "‘n Gebed vol still lewens",
+    author: "Dianne Albertze",
+    content: `
+        <h3>‘n Gebed vol still lewens</h3>
+        <p class="review-by"><strong>Deur: Dianne Albertze</strong></p>
+        <p><strong>Movie: Variasies op ‘n tema. Met: Hettie Farmer, o.a. Regisseurs en draaiboekskrywers: Jason Jacobs en Devon Delmar. Vervaardigers: Annemarie du Plessis, Jason Jacobs, Devon Delmar, Mira Mendel en Nikkie Thie. Produksiehuise:  Kraal Stories (Suid-Afrika), Meria Produksies (Suid-Afrika) en Interakt (Nederland). Cinematographer: Gray Kotzé. Editing: Devon Delmar. Produksie-ontwerper: Cleveland Hopp. Klankbaan. Mikhaila Alyssa Smith.</strong></p>
+        <p class="review-verse"><em>jy sal maklik die diamant van ‘n dorp mis </em><br><em>as jy toelaat dat die stroom vannie N7 jou wegspoel </em><br><em>maar as jy jou hart oopmaak sal die gees jou na die indraai lei</em><br><em>kronkelpaaie na genesing</em><br><em>profete gemaak van klip </em><br><em>en ‘n roepstem van die veld wat jou verewig sal bybly</em></p>
+        <p>Die movie speel af innie versteekte heilplek wat so tussen Garies en Kamieskroon lê.</p>
+        <p>‘n Heilige kalmte sak oor jou as die film begin speel. ‘n Gebed waarvoor jy jou oё moet oophou en luister na die seёn wat volg.</p>
+        <p>Op 18 Julie 1941 het Petrus die krom stofpaaie van Kharkams virrie weermag gegroet. En is nie net ‘n pak jou hart op saak nie. Is ‘n saak van jou binnegoed soos ‘n oorvol koffer toedruk en vlug. Vêr vannie roesbruin berge ennie vlaktes vol geheime. Issie asof Petrus enige keuse gehad het nie. En toe die ou guy terug keer toe is sy kop vol krake, herinnering-haakplekke. Slegs met twee goed as beloning:</p>
+        <p>‘n paar leerskoene en ‘n fiets.</p>
+        <p>Daarem ook meer as dit.</p>
+        <p>Bloed.</p>
+        <p>En een van daarie afstammelinge is Hettie Farmer, ‘n kleinveeboer in Kharkams. Haar verhaal is die vlegsel wat die film saambind. Sy het ‘n ongelooflike innerlike krag wat die movie grond van begin tot einde.</p>
+        <p>Ons kry die dorp op sy koudste.</p>
+        <p>Is dit dam vir jou ‘n saak van xhokombers op xhokombers. Flitse van die dorp word soos still lives aan ons opgedis. Die twee donkies, Ouboet en Takkies. Die watertenk innie hoofpad as samekoms van nuus innie dorp, maar ook van xhouboe geire aanvang. Hier hoor ons virrie eerste van die blou vorms. En hulle wil ingevul wees. Dis mos nou vir bloedlyne van soldate wie in die tweede wêreld oorlog baklei het. Maar dis omtrint ‘n troewel saak, julle! Die vorms word gepos, met aansoekfooie, mind you, maar dololo wat terugkom.</p>
+        <p>En die dorp wag, wag, wag, maar uitkoms kom nooit uit nie.</p>
+        <p>Hettie se mense kom later kuier. Haar dogter Helen Jacobs wie probeer om vir Hettie te oorreed om die vorms te los, so ook die skape en by hulle te kom bly. Die girl is da hoeka al tagtig jaar oud. Sy mag maar rus.</p>
+        <p>Nes die German composer J.S Bach se <em>Goldberg Variations</em> verras hierrie movie jou ook regdeur met die terugkeer van tonele soos branders wat breek en spoel. Verskeie still lives herhaal, ‘n koor, ‘n refrein, en nie net vannie twee donkies Ouboet en Takkie, die watertenk of Hettie nie- maar ook van Attie wie droom van ‘n vrou se buuste wat hy innie 70’s in Kamieskroon gemeet het. Ons sien die silwerbaard man slaap keer op keer met die soetste smile. Dan weer van Trompie wie hartstogtelik grawe in sy eie kamer met Beethoven op full volume. Hy grawe en hy grawe al agter sy drome aan. Hy kap die are en wortels oop. Maar soos die maalkolk van die film draai so sien ons ook later hoe hy rugby met die ouense op ‘n laptop innie kombuis kyk en hoe ‘n kleinding nader waggel sy kamer in en wil kyk wat innie gat angan.</p>
+        <p>Magic is hie baie van te kry.</p>
+        <p>Poorte waarin jy as kyker met jou oё in lost raak. Vensters wat oopwaai en later stukkend swaai. ‘n Glas melk wat al verder, al verder, al meer weg van Hettie af skuif.</p>
+        <p>Nie net is <em>Variasies op ‘n tema</em> ‘n broeiende, stil storm van portrette nie, maar ook ‘n roerende klankbaan van woorde. Die draaiboek is ryk aan taal, veral innie onverwagse eenvoud daarvan. Ragfyn, beeldende prosa wat deur Jason Jacobs voorgedra word in ‘n skugter stem wat ons regdeur met ‘n suiwer eerlikheid ampers ‘n geheim vertel. Devin Delmar en Jacobs se regie is geduldig en skoon. Jy voel safe in hulle hanne. Die natuur, die diere ennie inwoners skakeer saam om een groot samehangende skildery te maak.</p>
+        <p class="review-verse"><em>jy sal maklik die diamant van ‘n dorp mis</em><br><em>as jy toelaat dat die stroom vannie N7 jou wegspoel</em><br><em>kronkelpaaie na genesing</em><br><em>profete gemaak van klip </em><br><em>en ‘n roepstem van die veld wat jou verewig sal bybly </em></p>`
+  }
+];
 const WINS = {
   program: { t: 'Program', g: 'folder', w: 440, body: () => `
     <ul class="rows well">
@@ -1124,7 +1182,7 @@ const WINS = {
         ${openRow('folder', 'Oral Stories', 'recordings', 'oral')}
         ${openRow('folder', 'Museum', 'Family Memory Boxes', 'museum')}
         ${openRow('picture', 'Poster', 'view', 'poster')}
-        ${openRow('folder', 'Young Critics Reviews', 'soon', 'critics')}
+        ${openRow('folder', 'Young Critics Reviews', `${REVIEWS.length} reviews`, 'critics')}
       </ul>
     </div>`, status: 'Done' },
   tickets: { t: 'Tickets', g: 'magnifier', w: 430, body: () => `
@@ -1226,10 +1284,30 @@ const WINS = {
   poster: { t: 'Poster.jpg', g: 'picture', w: 400, body: () => `
     ${thumb('images/poster.jpg', 'Kraal Curation poster', 'poster')}
     <p style="font-size:.9rem;padding:0 2px">The Kraal Curation poster. Click to enlarge.</p>`, status: 'Poster.jpg' },
-  critics: { t: 'Young Critics Reviews', g: 'folder', w: 480, body: () => driveId(LINKS.youngCritics)
-    ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.youngCritics)}#list" title="Young Critics reviews" loading="lazy"></iframe></div>`
-    : `<div class="well empty-folder"><b>Young Critics Programme</b><br>Reviews by the young critics will appear here during the week.</div>`,
+  critics: { t: 'Young Critics Reviews', g: 'folder', w: 560, body: () => `
+    <ul class="rows well review-list">${REVIEWS.map(r => `
+      <li><a href="#${r.id}">
+        <span class="mini" data-g="file:txt" aria-hidden="true"></span>
+        <span class="review-info" lang="af"><strong>${esc(r.title)}</strong>
+          <small>${esc(r.subject)} · ${esc(r.author)}</small>
+        </span>
+      </a></li>`).join('')}
+    </ul>
+    ${driveId(LINKS.youngCritics) ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.youngCritics)}#list" title="Young Critics reviews" loading="lazy"></iframe></div>` : ''}`,
+    init(el) {
+      el.querySelector('.review-list').addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (link && link.hash === location.hash) followTaskbarLink();
+      });
+    },
     status: 'Young Critics Programme' },
+  ...Object.fromEntries(REVIEWS.map(r => [r.id, {
+    t: r.subject, g: 'file:txt', w: 700, status: r.author,
+    body: () => `
+      <a class="btn95 review-back" href="#app-critics">← Young Critics Reviews</a>
+      <article class="well doc review" lang="af">${r.content}</article>
+      <a class="btn95 review-back" href="#app-critics">← Young Critics Reviews</a>`
+  }])),
   team: { t: 'Creative Team', g: 'folder', w: 440, body: () => `
     <p style="font-size:.85rem;padding:0 2px"><b>Kraal staff members</b></p>
     <ul class="rows well">${crewRows('kraal staff members')}</ul>
@@ -1653,6 +1731,7 @@ new ResizeObserver(() => {
   }
 }).observe(wm);
 const taskbarRoutes = new Map(Array.from(homeTaskbar.querySelectorAll('[data-task-window]'), link => [link.hash, link.dataset.taskWindow]));
+for (const review of REVIEWS) taskbarRoutes.set('#' + review.id, review.id);
 let windowFromTaskbar;
 function followTaskbarLink() {
   const id = taskbarRoutes.get(location.hash);
