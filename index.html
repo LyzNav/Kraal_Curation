@@ -475,7 +475,6 @@ a.btn95 { text-decoration: none; }
 .review-back { justify-self: start; }
 
 .win[data-id="museum"] [data-museum-menu] button { padding: 12px 10px; gap: 14px; }
-.win[data-id="museum"] [data-museum-menu] li + li { border-top: 1px solid var(--win-lo); }
 .win[data-id="museum"] [data-museum-menu] .when { font-size: 1rem; }
 .win[data-id="museum"] .wb { grid-template-columns: minmax(0,1fr); }
 .win[data-id="museum"] [data-return] { justify-self: start; }
@@ -1239,7 +1238,6 @@ const WINS = {
       <section data-entrance>
         <ul class="rows well" data-museum-menu>
           ${buttonRow('globe', 'Enter Museum', '→', 'data-visit', 'room')}
-          ${buttonRow('folder', 'Memory Boxes', '→', 'data-visit', 'boxes')}
         </ul>
       ${(Date.now() >= Date.UTC(2026, 11, 18, 22) && driveId(LINKS.museum))
         ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.museum)}#grid" title="Museum" loading="lazy"></iframe></div>
@@ -1248,9 +1246,8 @@ const WINS = {
       </section>
       <div data-room-tools hidden>
         <button class="btn95" data-exit-room>← Museum</button>
-        <button class="btn95" data-list>Memory Boxes</button>
       </div>
-      <button class="btn95" data-return hidden></button>
+      <button class="btn95" data-return hidden>← Back to room</button>
       <div class="doc memory-boxes" data-memory-boxes hidden></div>
     `,
     init(el) {
@@ -1274,7 +1271,7 @@ const WINS = {
         tools.hidden = page !== 'room';
         if (frame) frame.hidden = page !== 'room';
         back.hidden = boxes.hidden = page !== 'boxes';
-        title.textContent = {menu:'Museum',room:'Museum — Kraal Room',boxes:'Museum — Memory Boxes'}[page];
+        title.textContent = {menu:'Museum',room:'Museum — Kraal Room',boxes:'Museum — Kraal Room'}[page];
         el.style.setProperty('--w', page === 'boxes' ? '720px' : '420px');
         el.style.left = Math.max(12, (wm.clientWidth - el.offsetWidth) / 2) + 'px';
         el.style.top = (page === 'room' || page === 'boxes' ? 16 : Math.max(16, wm.clientHeight * .14)) + 'px';
@@ -1302,36 +1299,33 @@ const WINS = {
         sizeRoom();
         frame.focus();
       }
-      async function openBoxes(family) {
+      async function openFamily(family) {
+        if (!family) return;
         show('boxes');
         const current = visit;
-        back.textContent = frame ? '← Back to room' : '← Museum';
         back.focus();
-        boxes.innerHTML = '<p role="status">Loading Family Memory Boxes…</p>';
+        boxes.innerHTML = '<p role="status">Opening family box…</p>';
         try {
           const {mountMemoryBoxes} = await import('./museum/museum.js');
           if (!el.isConnected || visit !== current) return;
           dispose = mountMemoryBoxes(boxes);
-          if (family) {
-            const selected = [...boxes.querySelectorAll('[data-family]')].find(b => b.textContent === family);
-            selected?.click();
-          }
+          const selected = [...boxes.querySelectorAll('[data-family]')].find(b => b.textContent === family);
+          if (!selected) { enterRoom(); return; }
+          selected.click();
+          boxes.querySelector('[data-back]').remove();
+          boxes.querySelector('[data-family-list]').remove();
         } catch {
-          if (visit === current) boxes.textContent = 'Family Memory Boxes could not load. Go back and try again.';
+          if (visit === current) boxes.textContent = 'This family box could not load. Return to the room and try again.';
         }
       }
       function roomAction(event) {
         if (!frame || event.source !== frame.contentWindow || frame.hidden) return;
-        if (event.data?.type === 'kraal-boxes') openBoxes(event.data.family);
+        if (event.data?.type === 'kraal-boxes') openFamily(event.data.family);
         if (event.data?.type === 'kraal-exit') leaveRoom();
       }
       find('[data-visit="room"]').onclick = enterRoom;
-      find('[data-visit="boxes"]').onclick = find('[data-list]').onclick = () => openBoxes();
       find('[data-exit-room]').onclick = leaveRoom;
-      back.onclick = () => {
-        if (frame) enterRoom();
-        else { show('menu'); find('[data-visit="boxes"]').focus(); }
-      };
+      back.onclick = enterRoom;
       window.addEventListener('message', roomAction);
       el._stop = () => {
         visit++;
