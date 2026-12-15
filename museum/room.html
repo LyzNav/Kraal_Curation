@@ -132,23 +132,28 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 </div>
 
 <script>
+// First field is the lookup key used by museum.js. The next two fields are the public box label.
 const families = [
   ['Cloete Family', 'Cloete', '', 0x9e1f3a, -.46,-.23, .05],
-  ['Cupido Family (Koubuit)', 'Cupido', 'Koubuit', 0xda537b, .4,-.23, -.045],
+  ['Cupido Family (Koubuit)', 'Cupido', 'Koubult', 0xda537b, .4,-.23, -.045],
   ['Dirkse Family', 'Dirkse', '', 0x694194, 1.26,-.23, -.08],
-  ['Link Family (Kate)', 'Link', 'Kate', 0x286e67, -.06,.64, -.06],
+  ['Link Family (Kate)', 'Links', 'Kate', 0x286e67, -.06,.64, -.06],
   ['Links Family (Antie Pop)', 'Links', 'Antie Pop', 0xb26316, .86,.64,.045]
 ];
+function boxName(f) {
+  return f[2] ? f[1]+' ('+f[2]+')' : f[0];
+}
 function choose(family) {
   if (parent === window) { location.href='../#app-museum'; return; }
-  parent.postMessage({type:'kraal-boxes',family},'*');
+  const box=families.find(f=>f[0]===family);
+  parent.postMessage({type:'kraal-boxes',family,label:box && boxName(box)},'*');
 }
 function label(f) {
   const b=document.createElement('button');
   b.className='tag';
-  b.setAttribute('aria-label',f[0]);
+  b.setAttribute('aria-label',boxName(f));
   b.textContent=f[1];
-  if(f[2]){const line=document.createElement('small');line.textContent=f[2];b.append(line)}
+  if(f[2]){const line=document.createElement('small');line.textContent='('+f[2]+')';b.append(line)}
   b.onclick=()=>choose(f[0]);
   return b;
 }
