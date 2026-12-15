@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="./museum/museum.css">
 <style>
 /* Layout: four "pages" like the Canva file: a dusk desktop of clickable files, a typewriter programme with two-tone headings and red date tags, sky-placeholder creative cards, and a subscribe dialog. Single deliberate retro look. */
 :root {
@@ -1121,7 +1122,7 @@ const WINS = {
         ${fileRow('folder', 'Creative Team', '→', '#creatives')}
         ${openRow('folder', 'Artists In Focus', `${CREW.find(g => g.h === 'artists in focus').people.length} artists`, 'artists')}
         ${openRow('folder', 'Oral Stories', 'recordings', 'oral')}
-        ${openRow('folder', 'Museum', '19 Dec', 'museum')}
+        ${openRow('folder', 'Museum', 'Family Memory Boxes', 'museum')}
         ${openRow('picture', 'Poster', 'view', 'poster')}
         ${openRow('folder', 'Young Critics Reviews', 'soon', 'critics')}
       </ul>
@@ -1161,11 +1162,32 @@ const WINS = {
       <p><a href="#creatives" data-close>Meet the film directors →</a></p>
     </div>`, status: 'Page 1 of 1' },
   artists: { t: 'Artists In Focus', g: 'folder', w: 440, body: () => `<ul class="rows well">${crewRows('artists in focus')}</ul><p style="font-size:.9rem">Open a folder to read the artist's profile.</p>`, status: `${CREW.find(g => g.h === 'artists in focus').people.length} object(s)` },
-  museum: { t: 'Museum', g: 'folder', w: 520, body: () => (Date.now() >= Date.UTC(2026, 11, 18, 22) && driveId(LINKS.museum))
-    ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.museum)}#grid" title="Museum" loading="lazy"></iframe></div>
-       <div class="tk-btns">${linkBtn('museum', 'Open the museum on Google Drive', 'default')}</div>`
-    : `<div class="well empty-folder"><b>Museum</b><br>What we gather during the festival week will be digitised and shared here from 19 December 2026.</div>`,
-    status: 'Opens 19 Dec 2026' },
+  museum: {
+    t: 'Museum',
+    g: 'folder',
+    w: 720,
+    body: () => `
+      <div class="doc memory-boxes" data-memory-boxes>
+        <p role="status">Loading Family Memory Boxes…</p>
+      </div>
+      ${(Date.now() >= Date.UTC(2026, 11, 18, 22) && driveId(LINKS.museum))
+        ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.museum)}#grid" title="Museum" loading="lazy"></iframe></div>
+           <div class="tk-btns">${linkBtn('museum', 'Open the museum on Google Drive', 'default')}</div>`
+        : `<div class="well empty-folder"><b>Museum</b><br>What we gather during the festival week will be digitised and shared here from 19 December 2026.</div>`}
+    `,
+    init(el) {
+      const boxes = el.querySelector('[data-memory-boxes]');
+      const status = boxes.querySelector('[role="status"]');
+      import('./museum/museum.js').then(({ mountMemoryBoxes }) => {
+        if (el.isConnected) el._stop = mountMemoryBoxes(boxes);
+      }).catch(() => {
+        if (!el.isConnected) return;
+        status.textContent = 'Family Memory Boxes could not load. Close the Museum and try again.';
+        boxes.replaceChildren(status);
+      });
+    },
+    status: 'Family Memory Boxes'
+  },
   theatre: { t: 'Theatre.pdf', g: 'file:pdf', w: 500, body: () => `
     <div class="doc">
       <h3>theatre <em>performances</em></h3>
