@@ -473,6 +473,19 @@ a.btn95 { text-decoration: none; }
 .review-by { color: var(--purple); }
 .review-verse { border-left: 3px solid var(--purple); padding-left: 1em; }
 .review-back { justify-self: start; }
+
+.win[data-id="museum"] [data-museum-menu] button { padding: 12px 10px; gap: 14px; }
+.win[data-id="museum"] [data-museum-menu] li + li { border-top: 1px solid var(--win-lo); }
+.win[data-id="museum"] [data-museum-menu] .when { font-size: 1rem; }
+.win[data-id="museum"] .wb { grid-template-columns: minmax(0,1fr); }
+.win[data-id="museum"] [data-return] { justify-self: start; }
+.win[data-id="museum"][data-page="room"] { width: calc(100% - 24px); height: calc(100% - 32px); }
+.win[data-id="museum"][data-page="room"] .wb { flex: 1; grid-template-rows: auto minmax(0,1fr); padding: 4px; }
+.win[data-id="museum"] iframe[data-gallery] { border: 0; display: block; width: 100%; height: 100%; background: #2a1f3d; }
+.win[data-id="museum"] .memory-boxes__form input { min-width: 0; max-width: 100%; }
+.win[data-id="museum"] [data-room-tools] { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.win[data-id="museum"] [data-room-tools] .btn95 { padding: 5px 9px; }
+
 </style>
 </head>
 <body>
@@ -1180,7 +1193,7 @@ const WINS = {
         ${fileRow('folder', 'Creative Team', '→', '#creatives')}
         ${openRow('folder', 'Artists In Focus', `${CREW.find(g => g.h === 'artists in focus').people.length} artists`, 'artists')}
         ${openRow('folder', 'Oral Stories', 'recordings', 'oral')}
-        ${openRow('folder', 'Museum', 'Family Memory Boxes', 'museum')}
+        ${openRow('folder', 'Museum', '→', 'museum')}
         ${openRow('picture', 'Poster', 'view', 'poster')}
         ${openRow('folder', 'Young Critics Reviews', `${REVIEWS.length} reviews`, 'critics')}
       </ul>
@@ -1221,30 +1234,112 @@ const WINS = {
     </div>`, status: 'Page 1 of 1' },
   artists: { t: 'Artists In Focus', g: 'folder', w: 440, body: () => `<ul class="rows well">${crewRows('artists in focus')}</ul><p style="font-size:.9rem">Open a folder to read the artist's profile.</p>`, status: `${CREW.find(g => g.h === 'artists in focus').people.length} object(s)` },
   museum: {
-    t: 'Museum',
-    g: 'folder',
-    w: 720,
+    t: 'Museum', g: 'folder', w: 420,
     body: () => `
-      <div class="doc memory-boxes" data-memory-boxes>
-        <p role="status">Loading Family Memory Boxes…</p>
-      </div>
+      <section data-entrance>
+        <ul class="rows well" data-museum-menu>
+          ${buttonRow('globe', 'Enter Museum', '→', 'data-visit', 'room')}
+          ${buttonRow('folder', 'Memory Boxes', '→', 'data-visit', 'boxes')}
+        </ul>
       ${(Date.now() >= Date.UTC(2026, 11, 18, 22) && driveId(LINKS.museum))
         ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.museum)}#grid" title="Museum" loading="lazy"></iframe></div>
            <div class="tk-btns">${linkBtn('museum', 'Open the museum on Google Drive', 'default')}</div>`
         : ``}
+      </section>
+      <div data-room-tools hidden>
+        <button class="btn95" data-exit-room>← Museum</button>
+        <button class="btn95" data-list>Memory Boxes</button>
+      </div>
+      <button class="btn95" data-return hidden></button>
+      <div class="doc memory-boxes" data-memory-boxes hidden></div>
     `,
     init(el) {
-      const boxes = el.querySelector('[data-memory-boxes]');
-      const status = boxes.querySelector('[role="status"]');
-      import('./museum/museum.js').then(({ mountMemoryBoxes }) => {
-        if (el.isConnected) el._stop = mountMemoryBoxes(boxes);
-      }).catch(() => {
-        if (!el.isConnected) return;
-        status.textContent = 'Family Memory Boxes could not load. Close the Museum and try again.';
-        boxes.replaceChildren(status);
-      });
-    },
-    status: 'Family Memory Boxes'
+      const find = s => el.querySelector(s);
+      const entrance = find('[data-entrance]'), tools = find('[data-room-tools]');
+      const boxes = find('[data-memory-boxes]'), back = find('[data-return]');
+      const body = find('.wb'), title = find('.tb .t');
+      let frame, dispose, visit = 0;
+      function sizeRoom() {
+        if (!frame || frame.hidden) return;
+        frame.contentWindow.postMessage({ type: 'kraal-fit', width: frame.clientWidth, height: frame.clientHeight }, '*');
+      }
+      const sizing = new ResizeObserver(sizeRoom);
+      function show(page) {
+        visit++;
+        dispose?.();
+        dispose = null;
+        boxes.replaceChildren();
+        el.dataset.page = page;
+        entrance.hidden = page !== 'menu';
+        tools.hidden = page !== 'room';
+        if (frame) frame.hidden = page !== 'room';
+        back.hidden = boxes.hidden = page !== 'boxes';
+        title.textContent = {menu:'Museum',room:'Museum — Kraal Room',boxes:'Museum — Memory Boxes'}[page];
+        el.style.setProperty('--w', page === 'boxes' ? '720px' : '420px');
+        el.style.left = Math.max(12, (wm.clientWidth - el.offsetWidth) / 2) + 'px';
+        el.style.top = (page === 'room' || page === 'boxes' ? 16 : Math.max(16, wm.clientHeight * .14)) + 'px';
+        body.scrollTop = 0;
+      }
+      function leaveRoom() {
+        sizing.disconnect();
+        frame?.remove();
+        frame = null;
+        show('menu');
+        find('[data-visit="room"]').focus();
+      }
+      function enterRoom() {
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.title = 'Kraal Room';
+          frame.dataset.gallery = '';
+          frame.setAttribute('sandbox', 'allow-scripts');
+          frame.src = './museum/room.html';
+          frame.onload = sizeRoom;
+          body.append(frame);
+          sizing.observe(frame);
+        }
+        show('room');
+        sizeRoom();
+        frame.focus();
+      }
+      async function openBoxes(family) {
+        show('boxes');
+        const current = visit;
+        back.textContent = frame ? '← Back to room' : '← Museum';
+        back.focus();
+        boxes.innerHTML = '<p role="status">Loading Family Memory Boxes…</p>';
+        try {
+          const {mountMemoryBoxes} = await import('./museum/museum.js');
+          if (!el.isConnected || visit !== current) return;
+          dispose = mountMemoryBoxes(boxes);
+          if (family) {
+            const selected = [...boxes.querySelectorAll('[data-family]')].find(b => b.textContent === family);
+            selected?.click();
+          }
+        } catch {
+          if (visit === current) boxes.textContent = 'Family Memory Boxes could not load. Go back and try again.';
+        }
+      }
+      function roomAction(event) {
+        if (!frame || event.source !== frame.contentWindow || frame.hidden) return;
+        if (event.data?.type === 'kraal-boxes') openBoxes(event.data.family);
+        if (event.data?.type === 'kraal-exit') leaveRoom();
+      }
+      find('[data-visit="room"]').onclick = enterRoom;
+      find('[data-visit="boxes"]').onclick = find('[data-list]').onclick = () => openBoxes();
+      find('[data-exit-room]').onclick = leaveRoom;
+      back.onclick = () => {
+        if (frame) enterRoom();
+        else { show('menu'); find('[data-visit="boxes"]').focus(); }
+      };
+      window.addEventListener('message', roomAction);
+      el._stop = () => {
+        visit++;
+        sizing.disconnect();
+        window.removeEventListener('message', roomAction);
+        dispose?.();
+      };
+    }
   },
   theatre: { t: 'Theatre.pdf', g: 'file:pdf', w: 500, body: () => `
     <div class="doc">
