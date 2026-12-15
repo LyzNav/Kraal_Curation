@@ -1173,7 +1173,7 @@ const WINS = {
       ${(Date.now() >= Date.UTC(2026, 11, 18, 22) && driveId(LINKS.museum))
         ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.museum)}#grid" title="Museum" loading="lazy"></iframe></div>
            <div class="tk-btns">${linkBtn('museum', 'Open the museum on Google Drive', 'default')}</div>`
-        : `<div class="well empty-folder"><b>Museum</b><br>What we gather during the festival week will be digitised and shared here from 19 December 2026.</div>`}
+        : ``}
     `,
     init(el) {
       const boxes = el.querySelector('[data-memory-boxes]');
