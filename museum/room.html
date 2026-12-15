@@ -18,12 +18,29 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 .i{width:20px;height:16px;background:var(--c);box-shadow:inset -3px -3px 0 #0003,0 0 0 2px #1a1228}
 .home{background:var(--cream);color:var(--ink);padding:6px 12px;margin-right:6px;font-weight:600;flex-direction:row;box-shadow:inset -3px -3px 0 #0003,0 0 0 2px #1a1228}.home:hover{background:#f8e2b8}
 #pr{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:var(--ink);border:3px solid #1a1228;box-shadow:3px 3px 0 #0006;font:inherit;font-size:15px;padding:6px 14px;cursor:pointer}
-#dlg{position:absolute;right:14px;top:14px;width:min(340px,calc(100% - 28px));background:var(--win);border:3px solid #1a1228;box-shadow:5px 5px 0 #0006}
 #dlg[hidden],#pr[hidden]{display:none}
-#dh{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:linear-gradient(90deg,var(--peach),var(--lav));border-bottom:3px solid #1a1228;font-weight:600;font-size:15px}
-#x{background:var(--cream);border:2px solid #1a1228;font:inherit;width:24px;height:24px;line-height:1;cursor:pointer;color:var(--ink)}
-#db{padding:12px 14px;font-size:15px;line-height:1.45;max-width:60ch}
-#db{white-space:pre-line;max-height:52vh;overflow:auto}
+#dlg{position:absolute;inset:0;display:grid;place-items:center;grid-template: minmax(0,1fr) / minmax(0,1fr);padding:clamp(6px,2vh,18px);background:#180f1ccc;z-index:8}
+#paper,#wallLetter{box-sizing:border-box;color:#302016;background:linear-gradient(112deg,#fff8e7,#f9eed6 78%,#f4e6c8);border:1px solid #af8861;box-shadow:0 6px 24px #190c0a66}
+#paper{position:relative;display:flex;flex-direction:column;width:min(100%,740px);max-height:100%;min-height:0}
+#x{position:absolute;right:10px;top:10px;width:40px;height:40px;background:#f7e6c4;border:2px solid #39241d;box-shadow:2px 2px #39241d;cursor:pointer;color:#39241d;font:26px/1 Arial,sans-serif}
+#x:is(:hover,:focus-visible){background:#ffda78;outline-color:#39241d}
+#db{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;font:clamp(17px,2.65vw,19px)/1.5 Georgia,serif;padding:0 clamp(16px,4vw,38px) 1.25em;scrollbar-color:#966d4e #f3e5cc}
+#db:focus-visible{outline:2px solid #794424;outline-offset:-3px}
+.letter h1,.letter h2,.letter p{margin:0}
+.letter h1{font:bold 1.8em/1.15 Georgia,serif;letter-spacing:-.025em}
+.letter h2{font:italic 1.08em/1.4 Georgia,serif;color:#75432c}
+.letter p+p{margin-top:.78em}
+.letter p:last-child{border-top:1px solid #ba9577;padding-top:.7em;color:#69371e}
+#paper header{padding:1.05em 60px .8em;text-align:center;font-size:clamp(17px,2.65vw,19px)}
+#wallLetter{position:absolute;left:0;top:0;transform-origin:0 0;width:1200px;height:940px;padding:46px 68px;font:31px/1.33 Georgia,serif;display:flex;flex-direction:column;justify-content:center}
+#wallLetter header{text-align:center;margin-bottom:.7em}
+#room:not(.walking) #wallLetter{visibility:hidden}
+@media(max-height:570px){
+  #db{font-size:17px;line-height:1.4;padding-bottom:1em}
+  #paper header{font-size:16px;padding-block:.65em}
+}
+@media(max-width:440px){#paper header{text-align:left;padding-left:16px;font-size:16px}}
+@media(max-height:350px){#paper header{font-size:14px;padding-block:6px}#x{top:5px}}
 #bar{touch-action:pan-x}
 
 
@@ -34,10 +51,10 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 #kn{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--cream);border:3px solid #1a1228;box-shadow:inset -4px -4px 0 #0003;pointer-events:none}
 @media (hover:none) and (pointer:coarse){#pr{bottom:160px}}
 
-#reset,#photos,.tag{position:absolute;background:var(--win);color:var(--ink);font:600 15px 'Pixelify Sans',monospace;border:2px solid #25162b;box-shadow:2px 3px #23162c99;cursor:pointer}
-#reset,#photos{right:10px;top:10px;padding:7px 10px;min-width:118px}
+#reset,#read-letter,#photos,.tag{position:absolute;background:var(--win);color:var(--ink);font:600 15px 'Pixelify Sans',monospace;border:2px solid #25162b;box-shadow:2px 3px #23162c99;cursor:pointer}
+#reset,#read-letter,#photos{right:10px;top:10px;padding:7px 10px;min-width:118px}
 #photos{top:53px;z-index:2}
-#photos:hover,#photos:focus-visible{background:#ffda78;outline:2px solid white}
+#read-letter:is(:hover,:focus-visible),#photos:hover,#photos:focus-visible{background:#ffda78;outline:2px solid white}
 #projection{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #mounted:not([style]){visibility:hidden}
 #mounted{position:absolute;top:0;left:0;width:1500px;height:1000px;padding:33px;transform-origin:0 0}
@@ -60,13 +77,13 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 .tag small{display:block;font-size:.82em}
 .tag:focus-visible,.tag:hover,#reset:hover{background:#ffda78;outline:2px solid #fff}
 .tag:active{box-shadow:none}
-#dlg{z-index:4}
+#read-letter{top:96px;z-index:2}
 #pr{max-width:84%;white-space:nowrap;bottom:12px}
 #js{width:90px;height:90px;bottom:12px;right:12px}
 #fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:14px;color:var(--cream)}
 #fallback[hidden]{display:none}
 #fallback button{position:static;transform:none;margin:4px}
-@media(max-width:540px){.tag{font-size:13px;padding:3px 5px}#hint{font-size:12px}#reset,#photos{font-size:13px;min-width:105px}}
+@media(max-width:540px){.tag{font-size:13px;padding:3px 5px}#hint{font-size:12px}#reset,#read-letter,#photos{font-size:13px;min-width:105px}}
 @media(hover:none) and (pointer:coarse){#pr{left:10px;bottom:18px;transform:none;max-width:calc(100% - 126px);white-space:normal;font-size:13px}}
 @media(max-height:350px){#hint{display:none}.tag{font-size:12px;padding:2px 5px;min-height:24px}}
 #room{background:#d8b67a}
@@ -84,6 +101,7 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
 <div id="projection" aria-hidden="true"><div class="prints" id="mounted" inert></div></div>
 <button id="reset">Centre view</button>
 <button id="photos" aria-haspopup="dialog">Photo wall</button>
+<button id="read-letter" aria-haspopup="dialog">Read letter</button>
 <div id="gallery" role="dialog" aria-modal="true" aria-label="Photo wall" hidden>
   <div class="prints" id="collection"></div>
   <img id="largePrint" alt="" hidden>
@@ -96,7 +114,18 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Pix
   </nav>
 </div>
 <div id="tags"></div><div id="fallback" hidden></div>
-<div id="dlg" role="dialog" aria-labelledby="dt" hidden><div id="dh"><span id="dt"></span><button id="x" aria-label="Close">x</button></div><div id="db"></div></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
+  <article id="paper" class="letter" lang="af">
+    <header><h1 id="dt">Memory Boks</h1><h2>Ons Kom Vandaan</h2></header>
+    <button id="x" lang="en" aria-label="Close letter">×</button>
+    <div id="db" tabindex="0">
+      <p>Enkele voorwerp in hierdie kamer is ’n edelstuk van ’n familie in Kharkams, Namakwaland. Elke familie het ons gevra vir ’n edelstuk, wat herinneringe en waarde dra. Voorwerpe soos ’n koppie, brief, lapstukkie, foto, unieke rotsformasie, dinge wat na antieke waardes heg. Hierdie verskeie bokse het die families persoonlik uiteengesit, wat bydra tot die Memory Boks.</p>
+      <p>Die vertrek word versier met foto’s wat Kwei Shun-yu oor ’n tydperk van ’n jaar in Kharkams geneem het. Dit dra oomblikke van die plek se skatte en mense, wat omskep is na beeldskone herinneringe.</p>
+      <p>Sit gerus in die vensterbank om die Memories stelselmatig in te neem en skryf ’n paar woorde aan die mens wat jy oor vyf of tien jaar gaan wees.</p>
+      <p><em>Die verlede is in die boks. Die toekoms is in jou hande.</em></p>
+    </div>
+  </article>
+</div>
 <button id="pr" hidden></button>
 <div id="js" aria-label="Move stick"><div id="kn"></div></div>
 
@@ -212,6 +241,38 @@ addEventListener('keydown',e=>{
 // The centre view is an interactive part of the document. No renderer or
 // external script is required to enter, open photographs or choose a family.
 const room=document.getElementById('room'), canvas=document.getElementById('cv');
+const letter=document.getElementById('dlg'),letterBody=document.getElementById('db'),
+  readButton=document.getElementById('read-letter'),dismiss=document.getElementById('x');
+let returnTo;
+function readLetter(){
+  if(!letter.hidden)return;
+  clearInput();
+  returnTo=document.activeElement?.tagName==='BUTTON'?document.activeElement:readButton;
+  for(const child of room.children)if(child!==letter)child.inert=true;
+  letter.hidden=false;
+  letterBody.scrollTop=0;
+  dismiss.focus({preventScroll:true});
+}
+function closeLetter(restore=true){
+  if(letter.hidden)return;
+  letter.hidden=true;
+  for(const child of room.children)if(child!==letter)child.inert=false;
+  if(restore)returnTo.focus({preventScroll:true});
+}
+readButton.onclick=readLetter;
+dismiss.onclick=()=>closeLetter();
+letter.onclick=e=>{if(e.target===letter)closeLetter()};
+addEventListener('keydown',e=>{
+  if(letter.hidden)return;
+  e.stopImmediatePropagation();
+  if(e.key==='Escape'){e.preventDefault();closeLetter()}
+  else if(e.key==='Tab'){
+    e.preventDefault();
+    (document.activeElement===dismiss?letterBody:dismiss).focus({preventScroll:true});
+  }else if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){
+    letterBody.focus({preventScroll:true});
+  }
+},true);
 const familyButtons=families.map(f=>{
   const b=label(f);document.getElementById('tags').append(b);return b;
 });
@@ -309,7 +370,7 @@ addEventListener('message',event=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>{if(active)loadEngine().catch(()=>{})}));
     requestAnimationFrame(()=>parent.postMessage({type:'kraal-drawn',visit:msg.visit,width:room.clientWidth,height:room.clientHeight},'*'));
   }
-  if(msg.type==='kraal-prepare'){active=false;gallery.hidden=true;clearInput()}
+  if(msg.type==='kraal-prepare'){active=false;gallery.hidden=true;closeLetter(false);clearInput()}
   if(msg.type==='kraal-pause')active=false;
 });
 if(parent!==window)parent.postMessage({type:'kraal-ready'},'*');
@@ -373,7 +434,7 @@ const mounted=$('#mounted');
 const wallSurface=Pl(3.6,2.4,-W+.045,1.54,0,PI/2,wood);
 wallSurface.visible=false;
 const wallProjection=new T.Matrix4(),printToPlane=new T.Matrix4();
-function projectWall(w,h){
+function projectSheet(w,h,wallSurface,mounted){
   const {width,height}=wallSurface.geometry.parameters;
   const pw=mounted.offsetWidth,ph=mounted.offsetHeight;
   if(!pw||!ph)return;
@@ -398,8 +459,17 @@ function projectWall(w,h){
 }
 
 // E wall: letter, photo sheet, trophies, shells, blue-cloth table
-const lt=tex(256,200,g=>{g.fillStyle='#e3d3b2';g.fillRect(0,0,256,200);g.fillStyle='#c9a77a';for(let i=0;i<70;i++)g.fillRect(R()*256|0,R()*200|0,3,3);g.fillStyle='#2e2620';g.textAlign='center';g.textBaseline='middle';g.font='bold 13px sans-serif';g.fillText('MEMORY BOKS',128,12);g.fillText('ONS KOMVANDAAN',128,27);g.font='11px Segoe Print,Comic Sans MS,cursive';['Hierdie ruimte is ’n klein','edelstuk van families. Elke','familie het self besluit wat','in hul boks hoort, en saam','vorm hierdie persoonlike','skatte die groter Memory Boks','van ’n gemeenskap. Teen die','mure hang foto’s wat Kwei','Shun-yu oor die verloop van','’n jaar in Kharkams geneem het.','Neem gerus jou tyd. Sit stil,','kyk na die voorwerpe en rustig','insink. Voor jy loop, nooi ons','jou uit om ’n paar woorde …'].forEach((t,i)=>g.fillText(t,128,48+i*10.8,240))});
-Pl(1.2,.94,W-.01,1.65,-.1,-PI/2,LM(lt));
+// The wall uses the same typeset text as the reader, above the pixel shader.
+const letterSurface=Pl(1.2,.94,W-.01,1.65,-.1,-PI/2,L(0xffffff));
+letterSurface.visible=false;
+const wallLetter=document.createElement('div');
+wallLetter.id='wallLetter';wallLetter.className='letter';wallLetter.lang='af';wallLetter.inert=true;
+for(const node of letter.querySelectorAll('header,p')){
+  const copy=node.cloneNode(true);
+  copy.querySelector('h1')?.removeAttribute('id');
+  wallLetter.append(copy);
+}
+document.getElementById('projection').append(wallLetter);
 Pl(.6,.45,W-.01,1.55,-1.8,-PI/2,LM(tex(48,36,g=>{g.fillStyle='#dfe8f2';g.fillRect(0,0,48,36);[[3,4],[26,4],[3,20],[26,20]].forEach((p,i)=>{g.fillStyle=['#6a7a9a','#8a7a6a','#5a6a7a','#9a8a7a'][i];g.fillRect(p[0],p[1],19,14);g.fillStyle='#e8d0b8';g.fillRect(p[0]+7,p[1]+3,5,5)})})));
 function tbl(x,z,w,d,h,m){Bx(w,.04,d,x,h,z,m);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(a=>Bx(.03,h,.03,x+a[0]*(w/2-.03),h/2,z+a[1]*(d/2-.03),steel));ob(x,z,w/2,d/2)}
 const croc=tex(32,32,g=>{const cs=['#2f4fc8','#e8602c','#5ac0e0','#2f4fc8','#8a60c8','#f0e9d8','#f0d040','#2f4fc8'];for(let y=0;y<32;y++)for(let x=0;x<32;x++){g.fillStyle=cs[(Math.max(Math.abs(x-15.5),Math.abs(y-15.5))/2|0)%8];g.fillRect(x,y,1,1)}});
@@ -448,6 +518,7 @@ function hit(e){
   mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
   ray.setFromCamera(mouse,cam);
   const pick=ray.intersectObjects(exhibits.map(x=>x.group),true)[0];
+  if(!pick && ray.intersectObject(letterSurface).length)return {letter:true};
   if(!pick && ray.intersectObject(wallSurface).length)return {wall:true};
   return pick && exhibits.find(x=>x.group===pick.object.parent);
 }
@@ -455,7 +526,9 @@ function placeLabels(){
   const w=root.clientWidth, h=root.clientHeight;
   const key=[px,pz,pitch,yaw,fov,w,h,cam.position.y].join(',');
   if(placeLabels.last===key)return;
-  placeLabels.last=key;projectWall(w,h);
+  placeLabels.last=key;
+  projectSheet(w,h,wallSurface,mounted);
+  projectSheet(w,h,letterSurface,wallLetter);
   const used=[];
   for (const {point,button} of exhibits) {
     projected.copy(point).project(cam);
@@ -481,7 +554,7 @@ for(let i=0;i<900;i++){let x=(R()-.5)*9.4,z=(R()-.5)*6.4;if(R()<.3)z=R()<.5?-D+.
 // hotspots: name, colour, target xyz, stand xz, text
 const HS=[
 ['Photo wall','#e8a878',-5,1.67,0,-3.2,0,'Twenty photographs in four rows of five inside a wooden frame.'],
-['Letter','#e3d3b2',5,1.65,-.1,3.3,-.1,'Headed “Memory Boks / Ons Komvandaan”, handwritten in Afrikaans on aged paper. As far as it can be read in the video:\n\n“Hierdie ruimte is ’n klein edelstuk van families … Elke familie het self besluit wat in hul boks hoort, en saam vorm hierdie persoonlike skatte die groter Memory Boks van ’n gemeenskap.\n\nTeen die mure hang foto’s wat Kwei Shun-yu oor die verloop van ’n jaar in Kharkams geneem het. Hierdie beelde vang die stil oomblikke, die mense en die unieke gees van ons plek …\n\nNeem gerus jou tyd. Sit stil, kyk na die voorwerpe en rustig insink. Voor jy loop, nooi ons jou uit om ’n paar woorde … vir die mens wat jy oor vyf of tien jaar sal wees …”'],
+['Letter','#e3d3b2',5,1.65,-.1,3.3,-.1,''],
 ['Memory Boxes','#b0243a',.4,.2,.2,.4,1.45,'']];
 
 // state, input
@@ -489,19 +562,22 @@ let px=.4,pz=2.35,yaw=0,pitch=-.45,tw=null,near=null,drag=0,lx=0,ly=0,fov=72,jx=
 const ky={};
 const free=(x,z)=>Math.abs(x)<W-.4&&Math.abs(z)<D-.4&&!OB.some(o=>Math.abs(x-o[0])<o[2]+.25&&Math.abs(z-o[1])<o[3]+.25);
 const go=(sx,sz,tx,tz,ty)=>{tw={x:sx,z:sz,y:Math.atan2(-(tx-sx),-(tz-sz)),p:ty!=null?Math.atan2(ty-1.6,Math.hypot(tx-sx,tz-sz)):0}};
-function open(h){if(h[0]==='Photo wall'){showPrint();return}if(h[0]==='Memory Boxes'){choose();return}$('#dt').textContent=h[0];$('#db').textContent=h[7];$('#dlg').hidden=false}
-const close=()=>{$('#dlg').hidden=true};
-const act=()=>{if(near&&$('#dlg').hidden)open(near);else close()};
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON' && [' ','Enter'].includes(e.key))return;const n=e.key.toLowerCase();if(n.startsWith('arrow')||n===' ')e.preventDefault();ky[n]=1;tw=null;if(n==='e')act();if(n==='escape'){if($('#dlg').hidden)parent.postMessage({type:'kraal-exit'},'*');else close()}});
+function act(){
+  if(!near)return;
+  if(near[0]==='Letter')readLetter();
+  else if(near[0]==='Photo wall')showPrint();
+  else if(near[0]==='Memory Boxes')choose();
+}
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON' && [' ','Enter'].includes(e.key))return;const n=e.key.toLowerCase();if(n.startsWith('arrow')||n===' ')e.preventDefault();ky[n]=1;tw=null;if(n==='e')act();if(n==='escape')parent.postMessage({type:'kraal-exit'},'*')});
 addEventListener('keyup',e=>ky[e.key.toLowerCase()]=0);
 
-$('#x').onclick=close;$('#pr').onclick=act;
+$('#pr').onclick=act;
 let down;
 cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];drag=1;lx=e.clientX;ly=e.clientY;tw=null;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointerup',e=>{
   drag=0;
   if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7){
-    const picked=hit(e);if(picked?.wall)showPrint();else if(picked)choose(picked.family);
+    const picked=hit(e);if(picked?.letter)readLetter();else if(picked?.wall)showPrint();else if(picked)choose(picked.family);
   }
   down=null;
 });
@@ -516,7 +592,7 @@ js.addEventListener('pointerdown',e=>{js.setPointerCapture(e.pointerId);js.dn=1;
 const zm=d=>{fov=Math.max(30,Math.min(114,fov+d));cam.fov=fov;cam.updateProjectionMatrix()};
 cv.addEventListener('wheel',e=>{e.preventDefault();zm(e.deltaY*.04)},{passive:false});
 function centre(){
-  close();tw=null;px=.4;pz=2.35;yaw=0;pitch=-.45;
+  tw=null;px=.4;pz=2.35;yaw=0;pitch=-.45;
   const aspect=cam.aspect;
   if(aspect<.92){pz=2.8;pitch=-.42}
   fov=Math.max(70,Math.min(114,2*Math.atan(.48/aspect)*180/PI));
@@ -554,7 +630,7 @@ if(stepKey&&!ky[stepKey]){
   setTimeout(()=>{if(!held[tap])ky[tap]=0},70);
 }
 const ck=new T.Clock();let tm=0;
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(ck.getDelta(),.05);if(!gallery.hidden||!active)return;
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(ck.getDelta(),.05);if(!letter.hidden||!gallery.hidden||!active)return;
  needsFrame=false;tm+=dt;
  // Resizing clears the canvas. Resize and draw in the same animation frame.
  if(cv.width!==root.clientWidth||cv.height!==root.clientHeight){
@@ -569,7 +645,7 @@ const ck=new T.Clock();let tm=0;
  cam.position.set(px,1.6+(calm?0:Math.sin(tm*9)*.025*(mv?1:0)),pz);cam.rotation.set(pitch,yaw,0);
  // nearest hotspot in view
  let bd=1e9;near=null;HS.forEach(h=>{const dx=h[2]-px,dz=h[4]-pz,d=Math.hypot(dx,dz);if(d>3.2||d>=bd)return;let a=Math.atan2(-dx,-dz)-yaw;a=Math.abs(((a+PI)%(2*PI)+2*PI)%(2*PI)-PI);if(a<.8){near=h;bd=d}});
- const pr=$('#pr');pr.hidden=!near||near[0]==='Memory Boxes';if(near){const prompt=near[0]==='Memory Boxes'?'All Memory Boxes':'Look at '+near[0];if(pr.textContent!==prompt)pr.textContent=prompt}
+ const pr=$('#pr');pr.hidden=!near||near[0]==='Memory Boxes';if(near){const prompt=near[0]==='Letter'?'Read wall letter':'Look at '+near[0];if(pr.textContent!==prompt)pr.textContent=prompt}
  if(!calm){cur.forEach((c,j)=>{const p=c.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*9)*.03+Math.sin(tm*.9+x*3+j)*.02)}p.needsUpdate=true});
   wl.forEach((l,j)=>l.intensity=.9+.12*Math.sin(tm*.7+j*2));cl.intensity=.8+.04*Math.sin(tm*5.3);
   }
