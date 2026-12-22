@@ -15,21 +15,11 @@
 <meta property="og:image" content="https://lyznav.github.io/Kraal_Curation/images/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>
-(() => {
-  const sections = {"review-dansfilm-herinner-aan-die-noodsaak": ["images/reviews/dansfilm-1.jpg", "images/reviews/dansfilm-2.jpg"], "personal-reflectance": ["images/reviews/personal-reflectance-1.jpg", "images/reviews/personal-reflectance-2.jpg"], "review-die-lyf-onthou": ["images/reviews/lyf-onthou-1.jpg", "images/reviews/lyf-onthou-2.jpg"], "review-variasies-op-n-tema": ["images/reviews/variations-landscape.jpg", "images/reviews/variations-hettie.jpg"], "review-wie-dra-die-bra": ["one-woman-one-bra-star-a2309353.webp", "one-woman-one-bra-landscape-9e0805d0.webp"], "review-adrian-van-wyk": ["images/people/adrian-van-wyk.webp", "notes-from-the-underground-a5e796c7.webp"], "review-carissa": ["carissa-curlers.webp", "carissa-sky.webp"], "creatives": ["images/people/kwei-shun-yu.jpg", "portrait-12a18744.webp", "portrait-301d4986.webp", "images/people/woudine-dirkse.jpg"], "app-museum": ["museum/wall-01.webp"]};
-  const active = sections[location.hash.slice(1)];
-  const urls = Array.isArray(active) ? active : ['images/carissa.jpg', 'images/people/kwei-shun-yu.jpg'];
-  for (const url of urls) {
-    const link = document.createElement('link');
-    link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high'; link.href = url;
-    document.head.append(link);
-  }
-})();
-</script>
+
+<link rel="preload" as="image" fetchpriority="high" href="images/people/kwei-shun-yu.jpg" imagesrcset="kc-kwei-shun-yu-678813f8.webp 370w, images/people/kwei-shun-yu.jpg 534w" imagesizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" fetchpriority="high" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"></noscript>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="./museum/museum.css">
 <noscript><link rel="stylesheet" href="./museum/museum.css"></noscript>
@@ -374,6 +364,19 @@ a.wa { text-decoration: none; }
 .doc h3 { font-family: var(--f-pixel); font-size: .92rem; color: var(--purple); text-transform: uppercase; line-height: 1.25; letter-spacing: .02em; }
 .doc h3 em { font-style: normal; color: var(--purple-2); }
 a.btn95 { text-decoration: none; }
+
+.kc-offer {display:grid;justify-items:center;text-align:center;gap:7px}
+.kc-offer a,.kc-eft a:not(.btn95){color:var(--purple);text-underline-offset:3px}
+.kc-offer strong {font:700 1.35rem/1.15 var(--f-type);color:var(--purple)}
+.kc-offer small {line-height:1.35}
+.kc-divider {display:flex;align-items:center;gap:12px;width:100%;color:var(--purple);margin:3px 0}
+.kc-divider::before,.kc-divider::after {content:"";flex:1;border-top:1px solid currentColor}
+.kc-offer .btn95,.kc-eft .btn95 {min-height:44px;padding:10px 16px;text-align:center}
+.kc-eft {overflow-wrap:anywhere;user-select:text}
+.kc-eft dl {display:grid;grid-template-columns:auto 1fr;gap:5px 14px;line-height:1.35;font-size:.93rem;border-block:1px dashed var(--win-lo);padding:12px 0;margin:0}
+.kc-eft dd {margin:0;font-weight:bold}
+.kc-eft .kc-number {user-select:all}
+@media(max-width:480px){.kc-eft dl{grid-template-columns:1fr;gap:0}.kc-eft dt{font-size:.82rem;color:var(--purple)}.kc-eft dd+dt{margin-top:6px}}
 .tk-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .soonnote { font-size: .9rem; background: #fff6c9; border: 1px dashed #8a6d00; padding: 4px 8px; justify-self: start; }
 
@@ -903,7 +906,7 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-opening">
           <div class="thumbs">
-            <button class="thumb" data-view="images/carissa.jpg" data-fb="images/poster.jpg" data-cap="Opening event" aria-label="Enlarge photo: Opening event"><span class="slot" data-src="images/carissa.jpg" data-fb="images/poster.jpg" data-alt="Opening event" data-done="1"><img src="images/carissa.jpg" width="312" height="312" decoding="async" alt="Opening event" loading="eager"></span></button>
+            <button class="thumb" data-view="images/carissa.jpg" data-fb="images/poster.jpg" data-cap="Opening event" aria-label="Enlarge photo: Opening event"><span class="slot" data-src="images/carissa.jpg" data-fb="images/poster.jpg" data-alt="Opening event" data-done="1"><img src="images/carissa.jpg" width="312" height="312" decoding="async" alt="Opening event" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Sat, 12 Dec 2026</span></h3>
@@ -914,9 +917,9 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-14-dec">
           <div class="thumbs">
-            <button class="thumb" data-view="images/people/miche-van-wyk.jpg" data-fb="images/poster.jpg" data-cap="Program for children" aria-label="Enlarge photo: Program for children"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-fb="images/poster.jpg" data-alt="Program for children" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" decoding="async" alt="Program for children" loading="eager"></span></button>
-            <button class="thumb" data-view="images/people/darion-adams.jpg" data-cap="Darion Adams · Wanne jy my naam hoor" aria-label="Enlarge photo: Darion Adams · Wanne jy my naam hoor"><span class="slot" data-src="images/people/darion-adams.jpg" data-alt="Darion Adams · Wanne jy my naam hoor" data-done="1"><img src="images/people/darion-adams.jpg" width="900" height="601" decoding="async" alt="Darion Adams · Wanne jy my naam hoor" loading="eager"></span></button>
-            <button class="thumb" data-view="images/people/lynette-du-plessis.jpg" data-cap="Lynette du Plessis" aria-label="Enlarge photo: Lynette du Plessis"><span class="slot" data-src="images/people/lynette-du-plessis.jpg" data-alt="Lynette du Plessis" data-done="1"><img src="images/people/lynette-du-plessis.jpg" width="600" height="900" decoding="async" alt="Lynette du Plessis" loading="eager"></span></button>
+            <button class="thumb" data-view="images/people/miche-van-wyk.jpg" data-fb="images/poster.jpg" data-cap="Program for children" aria-label="Enlarge photo: Program for children"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-fb="images/poster.jpg" data-alt="Program for children" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" srcset="kc-miche-van-wyk-13bcb548.webp 370w, images/people/miche-van-wyk.jpg 668w" sizes="106px" decoding="async" alt="Program for children" loading="eager" fetchpriority="low"></span></button>
+            <button class="thumb" data-view="images/people/darion-adams.jpg" data-cap="Darion Adams · Wanne jy my naam hoor" aria-label="Enlarge photo: Darion Adams · Wanne jy my naam hoor"><span class="slot" data-src="images/people/darion-adams.jpg" data-alt="Darion Adams · Wanne jy my naam hoor" data-done="1"><img src="images/people/darion-adams.jpg" width="900" height="601" srcset="kc-darion-adams-e6d898cf.webp 696w, images/people/darion-adams.jpg 900w" sizes="159px" decoding="async" alt="Darion Adams · Wanne jy my naam hoor" loading="eager" fetchpriority="low"></span></button>
+            <button class="thumb" data-view="images/people/lynette-du-plessis.jpg" data-cap="Lynette du Plessis" aria-label="Enlarge photo: Lynette du Plessis"><span class="slot" data-src="images/people/lynette-du-plessis.jpg" data-alt="Lynette du Plessis" data-done="1"><img src="images/people/lynette-du-plessis.jpg" width="600" height="900" srcset="kc-lynette-du-plessis-e5dc7c1c.webp 370w, images/people/lynette-du-plessis.jpg 600w" sizes="106px" decoding="async" alt="Lynette du Plessis" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Mon, 14 Dec 2026</span></h3>
@@ -929,7 +932,7 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-15-dec">
           <div class="thumbs">
-            <button class="thumb" data-view="images/poster.jpg" data-fb="images/poster.jpg" data-cap="Works in process" aria-label="Enlarge photo: Works in process"><span class="slot" data-src="images/poster.jpg" data-fb="images/poster.jpg" data-alt="Works in process" data-done="1"><img src="images/poster.jpg" width="990" height="1400" decoding="async" alt="Works in process" loading="eager"></span></button>
+            <button class="thumb" data-view="images/poster.jpg" data-fb="images/poster.jpg" data-cap="Works in process" aria-label="Enlarge photo: Works in process"><span class="slot" data-src="images/poster.jpg" data-fb="images/poster.jpg" data-alt="Works in process" data-done="1"><img src="images/poster.jpg" width="990" height="1400" srcset="kc-poster-304d77b2.webp 370w, images/poster.jpg 990w" sizes="106px" decoding="async" alt="Works in process" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Tue, 15 Dec 2026</span></h3>
@@ -944,7 +947,7 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-16-dec">
           <div class="thumbs">
-            <button class="thumb" data-view="images/workshops.jpg" data-fb="images/poster.jpg" data-cap="Oral storytelling workshop" aria-label="Enlarge photo: Oral storytelling workshop"><span class="slot" data-src="images/workshops.jpg" data-fb="images/poster.jpg" data-alt="Oral storytelling workshop" data-done="1"><img src="images/workshops.jpg" width="1280" height="664" decoding="async" alt="Oral storytelling workshop" loading="eager"></span></button>
+            <button class="thumb" data-view="images/workshops.jpg" data-fb="images/poster.jpg" data-cap="Oral storytelling workshop" aria-label="Enlarge photo: Oral storytelling workshop"><span class="slot" data-src="images/workshops.jpg" data-fb="images/poster.jpg" data-alt="Oral storytelling workshop" data-done="1"><img src="images/workshops.jpg" width="1280" height="664" srcset="kc-workshops-0d0ba9eb.webp 880w, images/workshops.jpg 1280w" sizes="204px" decoding="async" alt="Oral storytelling workshop" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Wed, 16 Dec 2026</span></h3>
@@ -957,7 +960,7 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-17-dec">
           <div class="thumbs">
-            <button class="thumb" data-view="images/people/miche-van-wyk.jpg" data-cap="Miché van Wyk" aria-label="Enlarge photo: Miché van Wyk"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-alt="Miché van Wyk" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" decoding="async" alt="Miché van Wyk" loading="eager"></span></button>
+            <button class="thumb" data-view="images/people/miche-van-wyk.jpg" data-cap="Miché van Wyk" aria-label="Enlarge photo: Miché van Wyk"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-alt="Miché van Wyk" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" srcset="kc-miche-van-wyk-13bcb548.webp 370w, images/people/miche-van-wyk.jpg 668w" sizes="106px" decoding="async" alt="Miché van Wyk" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Thu, 17 Dec 2026</span></h3>
@@ -970,7 +973,7 @@ paintHome(document.getElementById('bg-home'));
 
         <article class="lu-sec" id="s-18-dec">
           <div class="thumbs">
-            <button class="thumb" data-view="images/closing-celebration.jpg" data-cap="Closing celebration & Talent Competition" aria-label="Enlarge photo: Closing celebration & Talent Competition"><span class="slot" data-src="images/closing-celebration.jpg" data-alt="Closing celebration & Talent Competition" data-done="1"><img src="images/closing-celebration.jpg" width="1280" height="1753" decoding="async" alt="Closing celebration & Talent Competition" loading="eager"></span></button>
+            <button class="thumb" data-view="images/closing-celebration.jpg" data-cap="Closing celebration & Talent Competition" aria-label="Enlarge photo: Closing celebration & Talent Competition"><span class="slot" data-src="images/closing-celebration.jpg" data-alt="Closing celebration & Talent Competition" data-done="1"><img src="images/closing-celebration.jpg" width="1280" height="1753" srcset="kc-closing-celebration-b1d80c2a.webp 370w, images/closing-celebration.jpg 1280w" sizes="106px" decoding="async" alt="Closing celebration & Talent Competition" loading="eager" fetchpriority="low"></span></button>
           </div>
           <div class="txt">
             <h3><span class="when">Fri, 18 Dec 2026</span></h3>
@@ -1006,37 +1009,37 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="0-0" aria-label="About Kwei Shun-yu">
-          <span class="pic"><span class="slot" data-src="images/people/kwei-shun-yu.jpg" data-alt="Kwei Shun-yu" data-done="1"><img src="images/people/kwei-shun-yu.jpg" width="534" height="800" decoding="async" alt="Kwei Shun-yu" loading="eager"></span><span class="over"><span>Kwei Shun-yu is a Chongqing-born photographer and filmmaker completing an MA in Documentary Filmmaking at the University of Cape Town. His short talking to Family…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/kwei-shun-yu.jpg" data-alt="Kwei Shun-yu" data-done="1"><img src="images/people/kwei-shun-yu.jpg" width="534" height="800" srcset="kc-kwei-shun-yu-678813f8.webp 370w, images/people/kwei-shun-yu.jpg 534w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Kwei Shun-yu" loading="eager" fetchpriority="high"></span><span class="over"><span>Kwei Shun-yu is a Chongqing-born photographer and filmmaker completing an MA in Documentary Filmmaking at the University of Cape Town. His short talking to Family…<b>Read more →</b></span></span></span>
         </button>
         <b>Kwei Shun-yu</b><span>Kraal staff</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="0-1" aria-label="About Rae Human">
-          <span class="pic"><span class="slot" data-src="portrait-12a18744.webp" data-alt="Rae Human" data-done="1"><img src="portrait-12a18744.webp" width="600" height="600" decoding="async" alt="Rae Human" loading="eager"></span><span class="over"><span>Rae Human is an independent filmmaker, impact producer and co-founder of the Roots Film Festival. Her work focuses on the relationship between people, land, heritage and…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="portrait-12a18744.webp" data-alt="Rae Human" data-done="1"><img src="portrait-12a18744.webp" width="600" height="600" srcset="kc-portrait-12a18744-2972fd34.webp 465w, portrait-12a18744.webp 600w" sizes="(max-width: 560px) calc(66.59vw - 47.94px), 268px" decoding="async" alt="Rae Human" loading="eager" fetchpriority="low"></span><span class="over"><span>Rae Human is an independent filmmaker, impact producer and co-founder of the Roots Film Festival. Her work focuses on the relationship between people, land, heritage and…<b>Read more →</b></span></span></span>
         </button>
         <b>Rae Human</b><span>Kraal staff</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="0-2" aria-label="About Adré Links">
-          <span class="pic"><span class="slot" data-src="portrait-301d4986.webp" data-alt="Adré Links" data-done="1"><img src="portrait-301d4986.webp" width="650" height="558" decoding="async" alt="Adré Links" loading="eager"></span><span class="over"><span>Adré Links is a South African performer, theatre-maker, and community storyteller from Kharkams and a core member of the KRAAL collective. Her practice focuses on…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="portrait-301d4986.webp" data-alt="Adré Links" data-done="1"><img src="portrait-301d4986.webp" width="650" height="558" srcset="kc-portrait-301d4986-98077c7c.webp 542w, portrait-301d4986.webp 650w" sizes="(max-width: 560px) calc(77.56vw - 55.85px), 312px" decoding="async" alt="Adré Links" loading="eager" fetchpriority="low"></span><span class="over"><span>Adré Links is a South African performer, theatre-maker, and community storyteller from Kharkams and a core member of the KRAAL collective. Her practice focuses on…<b>Read more →</b></span></span></span>
         </button>
         <b>Adré Links</b><span>Kraal staff</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="0-3" aria-label="About Woudine Dirkse">
-          <span class="pic"><span class="slot" data-src="images/people/woudine-dirkse.jpg" data-alt="Woudine Dirkse" data-done="1"><img src="images/people/woudine-dirkse.jpg" width="1199" height="1599" decoding="async" alt="Woudine Dirkse" loading="eager"></span><span class="over"><span>Woudine Dirkse has been involved in Kraal since its inception, serving in multiple roles ranging from administration and logistics to being the direct link between the…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/woudine-dirkse.jpg" data-alt="Woudine Dirkse" data-done="1"><img src="images/people/woudine-dirkse.jpg" width="1199" height="1599" srcset="kc-woudine-dirkse-f191afc4.webp 370w, images/people/woudine-dirkse.jpg 1199w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Woudine Dirkse" loading="eager" fetchpriority="low"></span><span class="over"><span>Woudine Dirkse has been involved in Kraal since its inception, serving in multiple roles ranging from administration and logistics to being the direct link between the…<b>Read more →</b></span></span></span>
         </button>
         <b>Woudine Dirkse</b><span>Kraal staff</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="0-4" aria-label="About Manfred Adams">
-          <span class="pic"><span class="slot" data-src="portrait-09237ce1.webp" data-alt="Manfred Adams" data-done="1"><img src="portrait-09237ce1.webp" width="650" height="594" decoding="async" alt="Manfred Adams" loading="eager"></span><span class="over"><span>Manfred Romano Adams is a 2025 matriculant from Tweerivier who freelances as the Logistics &amp; Hospitality Manager at Kraal in Kharkams. He passionately helps bring untold…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="portrait-09237ce1.webp" data-alt="Manfred Adams" data-done="1"><img src="portrait-09237ce1.webp" width="650" height="594" srcset="kc-portrait-09237ce1-3ddee4b6.webp 509w, portrait-09237ce1.webp 650w" sizes="(max-width: 560px) calc(72.86vw - 52.46px), 293px" decoding="async" alt="Manfred Adams" loading="eager" fetchpriority="low"></span><span class="over"><span>Manfred Romano Adams is a 2025 matriculant from Tweerivier who freelances as the Logistics &amp; Hospitality Manager at Kraal in Kharkams. He passionately helps bring untold…<b>Read more →</b></span></span></span>
         </button>
         <b>Manfred Adams</b><span>Kraal staff</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="0-5" aria-label="About Wade van Zyl">
-          <span class="pic"><span class="slot" data-src="images/people/wade-van-zyl.jpg" data-alt="Wade van Zyl" data-done="1"><img src="images/people/wade-van-zyl.jpg" width="640" height="640" decoding="async" alt="Wade van Zyl" loading="eager"></span><span class="over"><span>Wade van Zyl is a PhD candidate in Geophysics at the University of Cape Town, where he specialises in computational modelling, seismology, and machine learning. His…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/wade-van-zyl.jpg" data-alt="Wade van Zyl" data-done="1"><img src="images/people/wade-van-zyl.jpg" width="640" height="640" srcset="kc-wade-van-zyl-570936d3.webp 465w, images/people/wade-van-zyl.jpg 640w" sizes="(max-width: 560px) calc(66.59vw - 47.94px), 268px" decoding="async" alt="Wade van Zyl" loading="eager" fetchpriority="low"></span><span class="over"><span>Wade van Zyl is a PhD candidate in Geophysics at the University of Cape Town, where he specialises in computational modelling, seismology, and machine learning. His…<b>Read more →</b></span></span></span>
         </button>
         <b>Wade van Zyl</b><span>Kraal staff</span>
       </li>
@@ -1047,25 +1050,25 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="1-0" aria-label="About Darion Adams">
-          <span class="pic"><span class="slot" data-src="images/people/darion-adams.jpg" data-alt="Darion Adams" data-done="1"><img src="images/people/darion-adams.jpg" width="900" height="601" decoding="async" alt="Darion Adams" loading="eager"></span><span class="over"><span>Darion Adams is a South African dancer, choreographer, live artist, educator and cultural producer based in Manenberg, Cape Town. Their multidisciplinary practice moves…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/darion-adams.jpg" data-alt="Darion Adams" data-done="1"><img src="images/people/darion-adams.jpg" width="900" height="601" srcset="kc-darion-adams-e6d898cf.webp 696w, images/people/darion-adams.jpg 900w" sizes="(max-width: 560px) calc(99.71vw - 71.79px), 401px" decoding="async" alt="Darion Adams" loading="eager" fetchpriority="low"></span><span class="over"><span>Darion Adams is a South African dancer, choreographer, live artist, educator and cultural producer based in Manenberg, Cape Town. Their multidisciplinary practice moves…<b>Read more →</b></span></span></span>
         </button>
         <b>Darion Adams</b><span>Artist in Focus</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="1-1" aria-label="About Miché van Wyk">
-          <span class="pic"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-alt="Miché van Wyk" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" decoding="async" alt="Miché van Wyk" loading="eager"></span><span class="over"><span>Miché van Wyk is an award-winning multidisciplinary artist whose work spans playwriting, voice-over, live performance art, and theatre. She has carved a distinctive…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/miche-van-wyk.jpg" data-alt="Miché van Wyk" data-done="1"><img src="images/people/miche-van-wyk.jpg" width="668" height="900" srcset="kc-miche-van-wyk-13bcb548.webp 370w, images/people/miche-van-wyk.jpg 668w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Miché van Wyk" loading="eager" fetchpriority="low"></span><span class="over"><span>Miché van Wyk is an award-winning multidisciplinary artist whose work spans playwriting, voice-over, live performance art, and theatre. She has carved a distinctive…<b>Read more →</b></span></span></span>
         </button>
         <b>Miché van Wyk</b><span>Artist in Focus</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="1-2" aria-label="About Lynette du Plessis">
-          <span class="pic"><span class="slot" data-src="images/people/lynette-du-plessis.jpg" data-alt="Lynette du Plessis" data-done="1"><img src="images/people/lynette-du-plessis.jpg" width="600" height="900" decoding="async" alt="Lynette du Plessis" loading="eager"></span><span class="over"><span>Lynette du Plessis is a South African performer and theatre-maker from George, Western Cape. She first gained recognition in dance, training in all contemporary forms…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/lynette-du-plessis.jpg" data-alt="Lynette du Plessis" data-done="1"><img src="images/people/lynette-du-plessis.jpg" width="600" height="900" srcset="kc-lynette-du-plessis-e5dc7c1c.webp 370w, images/people/lynette-du-plessis.jpg 600w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Lynette du Plessis" loading="eager" fetchpriority="low"></span><span class="over"><span>Lynette du Plessis is a South African performer and theatre-maker from George, Western Cape. She first gained recognition in dance, training in all contemporary forms…<b>Read more →</b></span></span></span>
         </button>
         <b>Lynette du Plessis</b><span>Artist in Focus</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="1-3" aria-label="About Cleveland Hopp">
-          <span class="pic"><span class="slot" data-src="portrait-f3b7a754.webp" data-alt="Cleveland Hopp" data-done="1"><img src="portrait-f3b7a754.webp" width="410" height="615" decoding="async" alt="Cleveland Hopp" loading="eager"></span><span class="over"><span>Cleveland Hopp is a filmmaker and activist from Malmesbury, South Africa, with an Honours degree in Film Theory &amp; Practice from the University of Cape Town and a…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="portrait-f3b7a754.webp" data-alt="Cleveland Hopp" data-done="1"><img src="portrait-f3b7a754.webp" width="410" height="615" srcset="kc-portrait-f3b7a754-5dcd227f.webp 370w, portrait-f3b7a754.webp 410w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Cleveland Hopp" loading="eager" fetchpriority="low"></span><span class="over"><span>Cleveland Hopp is a filmmaker and activist from Malmesbury, South Africa, with an Honours degree in Film Theory &amp; Practice from the University of Cape Town and a…<b>Read more →</b></span></span></span>
         </button>
         <b>Cleveland Hopp</b><span>Artist in Focus</span>
       </li>
@@ -1076,49 +1079,49 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="2-0" aria-label="About Jason Jacobs">
-          <span class="pic"><span class="slot" data-src="images/people/jason-jacobs.webp" data-alt="Jason Jacobs" data-done="1"><img src="images/people/jason-jacobs.webp" width="954" height="1200" decoding="async" alt="Jason Jacobs" loading="eager"></span><span class="over"><span>Jason Jacobs is the 2026 Standard Bank Young Artist for Theatre and the creator of Kraal, the theatre production this curation grows from. With Devon Delmar, he co-wrote…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/jason-jacobs.webp" data-alt="Jason Jacobs" data-done="1"><img src="images/people/jason-jacobs.webp" width="954" height="1200" srcset="kc-jason-jacobs-a28ed031.webp 370w, images/people/jason-jacobs.webp 954w" sizes="(max-width: 560px) calc(52.94vw - 38.11px), 213px" decoding="async" alt="Jason Jacobs" loading="eager" fetchpriority="low"></span><span class="over"><span>Jason Jacobs is the 2026 Standard Bank Young Artist for Theatre and the creator of Kraal, the theatre production this curation grows from. With Devon Delmar, he co-wrote…<b>Read more →</b></span></span></span>
         </button>
         <b>Jason Jacobs</b><span>Film director · 2026 Standard Bank Young Artist for Theatre</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-1" aria-label="About Devon Delmar">
-          <span class="pic"><span class="slot" data-src="images/people/devon-delmar.webp" data-alt="Devon Delmar" data-done="1"><img src="images/people/devon-delmar.webp" width="841" height="1200" decoding="async" alt="Devon Delmar" loading="eager"></span><span class="over"><span>Devon Delmar is a South African filmmaker and writer. With Jason Jacobs, he co-wrote and co-directed Carissa (Venice Orizzonti) and Variations on a Theme (Tiger Award,…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/devon-delmar.webp" data-alt="Devon Delmar" data-done="1"><img src="images/people/devon-delmar.webp" width="841" height="1200" srcset="kc-devon-delmar-ed58119d.webp 370w, images/people/devon-delmar.webp 841w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Devon Delmar" loading="eager" fetchpriority="low"></span><span class="over"><span>Devon Delmar is a South African filmmaker and writer. With Jason Jacobs, he co-wrote and co-directed Carissa (Venice Orizzonti) and Variations on a Theme (Tiger Award,…<b>Read more →</b></span></span></span>
         </button>
         <b>Devon Delmar</b><span>Film director · writer</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-2" aria-label="About Adrian Van Wyk">
-          <span class="pic"><span class="slot" data-src="images/people/adrian-van-wyk.webp" data-alt="Adrian Van Wyk" data-done="1"><img src="images/people/adrian-van-wyk.webp" width="800" height="518" decoding="async" alt="Adrian Van Wyk" loading="eager"></span><span class="over"><span>Adrian Van Wyk (1988; lives and works between Cape Town and São Paulo) is an artist, filmmaker and cultural historian. Shaped by the diasporic sound and visual cultures…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/adrian-van-wyk.webp" data-alt="Adrian Van Wyk" data-done="1"><img src="images/people/adrian-van-wyk.webp" width="800" height="518" srcset="kc-adrian-van-wyk-e200071f.webp 718w, images/people/adrian-van-wyk.webp 800w" sizes="(max-width: 560px) calc(102.83vw - 74.04px), 413px" decoding="async" alt="Adrian Van Wyk" loading="eager" fetchpriority="low"></span><span class="over"><span>Adrian Van Wyk (1988; lives and works between Cape Town and São Paulo) is an artist, filmmaker and cultural historian. Shaped by the diasporic sound and visual cultures…<b>Read more →</b></span></span></span>
         </button>
         <b>Adrian Van Wyk</b><span>Film director · Notes from the Underground</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-3" aria-label="About Chris Kets">
-          <span class="pic"><span class="slot" data-src="images/people/chris-kets.webp" data-alt="Chris Kets" data-done="1"><img src="images/people/chris-kets.webp" width="900" height="1200" decoding="async" alt="Chris Kets" loading="eager"></span><span class="over"><span>Chris Kets is a documentary filmmaker whose collaborative, guerrilla-style practice engages subculture, activism, and untold histories. His work includes Not In My…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/chris-kets.webp" data-alt="Chris Kets" data-done="1"><img src="images/people/chris-kets.webp" width="900" height="1200" srcset="kc-chris-kets-b3996c78.webp 370w, images/people/chris-kets.webp 900w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Chris Kets" loading="eager" fetchpriority="low"></span><span class="over"><span>Chris Kets is a documentary filmmaker whose collaborative, guerrilla-style practice engages subculture, activism, and untold histories. His work includes Not In My…<b>Read more →</b></span></span></span>
         </button>
         <b>Chris Kets</b><span>Film director · Notes from the Underground</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-4" aria-label="About Luke De Kock">
-          <span class="pic"><span class="slot" data-src="images/people/luke-de-kock.webp" data-alt="Luke De Kock" data-done="1"><img src="images/people/luke-de-kock.webp" width="933" height="747" decoding="async" alt="Luke De Kock" loading="eager"></span><span class="over"><span>Luke De Kock is a South African choreographer, director and filmmaker working across international film and performance platforms. His multidisciplinary practice brings…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/luke-de-kock.webp" data-alt="Luke De Kock" data-done="1"><img src="images/people/luke-de-kock.webp" width="933" height="747" srcset="kc-luke-de-kock-0914bd48.webp 581w, images/people/luke-de-kock.webp 933w" sizes="(max-width: 560px) calc(83.16vw - 59.88px), 334px" decoding="async" alt="Luke De Kock" loading="eager" fetchpriority="low"></span><span class="over"><span>Luke De Kock is a South African choreographer, director and filmmaker working across international film and performance platforms. His multidisciplinary practice brings…<b>Read more →</b></span></span></span>
         </button>
         <b>Luke De Kock</b><span>Film director · WAT WAS HIE?</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-5" aria-label="About Jordy Sank">
-          <span class="pic"><span class="slot" data-src="images/people/jordy-sank.webp" data-alt="Jordy Sank" data-done="1"><img src="images/people/jordy-sank.webp" width="801" height="1200" decoding="async" alt="Jordy Sank" loading="eager"></span><span class="over"><span>Jordy Sank is a two-time South African Film and Television Award-winning Director, Screenwriter, and Producer best known for his acclaimed feature documentary I Am Here…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/jordy-sank.webp" data-alt="Jordy Sank" data-done="1"><img src="images/people/jordy-sank.webp" width="801" height="1200" srcset="kc-jordy-sank-6526bf69.webp 370w, images/people/jordy-sank.webp 801w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Jordy Sank" loading="eager" fetchpriority="low"></span><span class="over"><span>Jordy Sank is a two-time South African Film and Television Award-winning Director, Screenwriter, and Producer best known for his acclaimed feature documentary I Am Here…<b>Read more →</b></span></span></span>
         </button>
         <b>Jordy Sank</b><span>Film director · Amazeze (Fleas)</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-6" aria-label="About Winford Collings">
-          <span class="pic"><span class="slot" data-src="images/people/winford-collings.webp" data-alt="Winford Collings" data-done="1"><img src="images/people/winford-collings.webp" width="1200" height="1200" decoding="async" alt="Winford Collings" loading="eager"></span><span class="over"><span>Winford Collings is a filmmaker and writer. He wrote and co-directed the feature film ADAM, which premiered In Competition at the 2025 Joburg Film Festival. His short…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/winford-collings.webp" data-alt="Winford Collings" data-done="1"><img src="images/people/winford-collings.webp" width="1200" height="1200" srcset="kc-winford-collings-a33f1512.webp 465w, images/people/winford-collings.webp 1200w" sizes="(max-width: 560px) calc(66.59vw - 47.94px), 268px" decoding="async" alt="Winford Collings" loading="eager" fetchpriority="low"></span><span class="over"><span>Winford Collings is a filmmaker and writer. He wrote and co-directed the feature film ADAM, which premiered In Competition at the 2025 Joburg Film Festival. His short…<b>Read more →</b></span></span></span>
         </button>
         <b>Winford Collings</b><span>Film director · ’n Poppy op die Heuwel</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="2-7" aria-label="About Robyn Phillips">
-          <span class="pic"><span class="slot" data-src="images/people/robyn-phillips.webp" data-alt="Robyn Phillips" data-done="1"><img src="images/people/robyn-phillips.webp" width="1200" height="958" decoding="async" alt="Robyn Phillips" loading="eager"></span><span class="over"><span>With a distinct style of humanness and honesty, Robyn Phillips is an Eastern Cape born, award-winning Film Director who works from intuition and heart. Community and…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/robyn-phillips.webp" data-alt="Robyn Phillips" data-done="1"><img src="images/people/robyn-phillips.webp" width="1200" height="958" srcset="kc-robyn-phillips-1af99d2d.webp 582w, images/people/robyn-phillips.webp 1200w" sizes="(max-width: 560px) calc(83.41vw - 60.05px), 335px" decoding="async" alt="Robyn Phillips" loading="eager" fetchpriority="low"></span><span class="over"><span>With a distinct style of humanness and honesty, Robyn Phillips is an Eastern Cape born, award-winning Film Director who works from intuition and heart. Community and…<b>Read more →</b></span></span></span>
         </button>
         <b>Robyn Phillips</b><span>Film director · Her Khaltsha</span>
       </li>
@@ -1129,25 +1132,25 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="3-0" aria-label="About Keisha Petersen">
-          <span class="pic"><span class="slot" data-src="images/people/keisha-petersen-portrait.webp" data-alt="Keisha Petersen" data-done="1"><img src="images/people/keisha-petersen-portrait.webp" width="960" height="1280" decoding="async" alt="Keisha Petersen" loading="eager"></span><span class="over"><span>Keisha Petersen is a screen production student. She has produced a multicam episode (Spotlight), a documentary (Kill your Darlings) and a production for SRP (Skoenmaker…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/keisha-petersen-portrait.webp" data-alt="Keisha Petersen" data-done="1"><img src="images/people/keisha-petersen-portrait.webp" width="960" height="1280" srcset="kc-keisha-petersen-portrait-1229337c.webp 370w, images/people/keisha-petersen-portrait.webp 960w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Keisha Petersen" loading="eager" fetchpriority="low"></span><span class="over"><span>Keisha Petersen is a screen production student. She has produced a multicam episode (Spotlight), a documentary (Kill your Darlings) and a production for SRP (Skoenmaker…<b>Read more →</b></span></span></span>
         </button>
         <b>Keisha Petersen</b><span>Documentary crew · Director</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="3-1" aria-label="About Luca Smith">
-          <span class="pic"><span class="slot" data-src="images/people/luca-smith.jpg" data-alt="Luca Smith" data-done="1"><img src="images/people/luca-smith.jpg" width="800" height="532" decoding="async" alt="Luca Smith" loading="eager"></span><span class="over"><span>Luca Smith is a filmmaker interested in finding contemporary stories in overlooked corners. Directorial credits include Horses (2026), Uglyboy (2025), Camino (2025) and…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/luca-smith.jpg" data-alt="Luca Smith" data-done="1"><img src="images/people/luca-smith.jpg" width="800" height="532" srcset="kc-luca-smith-73da50f9.webp 699w, images/people/luca-smith.jpg 800w" sizes="(max-width: 560px) calc(100.13vw - 72.09px), 403px" decoding="async" alt="Luca Smith" loading="eager" fetchpriority="low"></span><span class="over"><span>Luca Smith is a filmmaker interested in finding contemporary stories in overlooked corners. Directorial credits include Horses (2026), Uglyboy (2025), Camino (2025) and…<b>Read more →</b></span></span></span>
         </button>
         <b>Luca Smith</b><span>Documentary crew · Producer/Cinematographer</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="3-2" aria-label="About Zenith Phaal">
-          <span class="pic"><span class="slot" data-src="images/people/zenith-phaal.jpg" data-alt="Zenith Phaal" data-done="1"><img src="images/people/zenith-phaal.jpg" width="602" height="800" decoding="async" alt="Zenith Phaal" loading="eager"></span><span class="over"><span>Zenith Phaal is an interdisciplinary filmmaker based in Cape Town. He is currently developing Boksak, a documentary archiving and preserving traditional Khoisan…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/zenith-phaal.jpg" data-alt="Zenith Phaal" data-done="1"><img src="images/people/zenith-phaal.jpg" width="602" height="800" srcset="kc-zenith-phaal-60515803.webp 370w, images/people/zenith-phaal.jpg 602w" sizes="(max-width: 560px) calc(50.11vw - 36.08px), 201px" decoding="async" alt="Zenith Phaal" loading="eager" fetchpriority="low"></span><span class="over"><span>Zenith Phaal is an interdisciplinary filmmaker based in Cape Town. He is currently developing Boksak, a documentary archiving and preserving traditional Khoisan…<b>Read more →</b></span></span></span>
         </button>
         <b>Zenith Phaal</b><span>Documentary crew · Producer/Cinematographer</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="3-3" aria-label="About Ahmad Johardien">
-          <span class="pic"><span class="slot" data-src="images/people/ahmad-johardien.jpg" data-alt="Ahmad Johardien" data-done="1"><img src="images/people/ahmad-johardien.jpg" width="666" height="800" decoding="async" alt="Ahmad Johardien" loading="eager"></span><span class="over"><span>Ahmad Johardien is a filmmaker interested in bringing mythical modes of storytelling and experimentation into the contemporary. They have a background in historical…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/ahmad-johardien.jpg" data-alt="Ahmad Johardien" data-done="1"><img src="images/people/ahmad-johardien.jpg" width="666" height="800" srcset="kc-ahmad-johardien-d6d91db2.webp 387w, images/people/ahmad-johardien.jpg 666w" sizes="(max-width: 560px) calc(55.43vw - 39.91px), 223px" decoding="async" alt="Ahmad Johardien" loading="eager" fetchpriority="low"></span><span class="over"><span>Ahmad Johardien is a filmmaker interested in bringing mythical modes of storytelling and experimentation into the contemporary. They have a background in historical…<b>Read more →</b></span></span></span>
         </button>
         <b>Ahmad Johardien</b><span>Documentary crew · Producer/Cinematographer</span>
       </li>
@@ -1158,13 +1161,13 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="4-0" aria-label="About Junaid (VJ) Mahomed">
-          <span class="pic"><span class="slot" data-src="images/people/junaid-vj-mahomed.jpg" data-alt="Junaid (VJ) Mahomed" data-done="1"><img src="images/people/junaid-vj-mahomed.jpg" width="600" height="900" decoding="async" alt="Junaid (VJ) Mahomed" loading="eager"></span><span class="over"><span>VJ Mahomed is an inquisitive human. He shows his wanderlust mainly through photographs and video, and his work is concerned with how the eye sees everyday movement,…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/junaid-vj-mahomed.jpg" data-alt="Junaid (VJ) Mahomed" data-done="1"><img src="images/people/junaid-vj-mahomed.jpg" width="600" height="900" srcset="kc-junaid-vj-mahomed-3bdeec6c.webp 370w, images/people/junaid-vj-mahomed.jpg 600w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Junaid (VJ) Mahomed" loading="eager" fetchpriority="low"></span><span class="over"><span>VJ Mahomed is an inquisitive human. He shows his wanderlust mainly through photographs and video, and his work is concerned with how the eye sees everyday movement,…<b>Read more →</b></span></span></span>
         </button>
         <b>Junaid (VJ) Mahomed</b><span>Artist photographer</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="4-1" aria-label="About Okuhle Sibeko">
-          <span class="pic"><span class="slot" data-src="images/people/okuhle-sibeko.jpg" data-alt="Okuhle Sibeko" data-done="1"><img src="images/people/okuhle-sibeko.jpg" width="900" height="900" decoding="async" alt="Okuhle Sibeko" loading="eager"></span><span class="over"><span>Okuhle Sibeko is a photographer originally from Randfontein, South Africa, currently pursuing a degree in Economics at the University of Cape Town. Working exclusively…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/okuhle-sibeko.jpg" data-alt="Okuhle Sibeko" data-done="1"><img src="images/people/okuhle-sibeko.jpg" width="900" height="900" srcset="kc-okuhle-sibeko-38ea872a.webp 465w, images/people/okuhle-sibeko.jpg 900w" sizes="(max-width: 560px) calc(66.59vw - 47.94px), 268px" decoding="async" alt="Okuhle Sibeko" loading="eager" fetchpriority="low"></span><span class="over"><span>Okuhle Sibeko is a photographer originally from Randfontein, South Africa, currently pursuing a degree in Economics at the University of Cape Town. Working exclusively…<b>Read more →</b></span></span></span>
         </button>
         <b>Okuhle Sibeko</b><span>Artist photographer</span>
       </li>
@@ -1175,7 +1178,7 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="5-0" aria-label="About Annemarie du Plessis">
-          <span class="pic"><span class="slot" data-src="images/people/annemarie-du-plessis.jpg" data-alt="Annemarie du Plessis" data-done="1"><img src="images/people/annemarie-du-plessis.jpg" width="468" height="655" decoding="async" alt="Annemarie du Plessis" loading="eager"></span><span class="over"><span>Annemarie du Plessis is a producer and founder of Meria Productions. Her credits include Variations on a Theme (IFFR Tiger Award; South Africa’s 2027 Oscar submission),…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/annemarie-du-plessis.jpg" data-alt="Annemarie du Plessis" data-done="1"><img src="images/people/annemarie-du-plessis.jpg" width="468" height="655" srcset="kc-annemarie-du-plessis-24f38287.webp 370w, images/people/annemarie-du-plessis.jpg 468w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Annemarie du Plessis" loading="eager" fetchpriority="low"></span><span class="over"><span>Annemarie du Plessis is a producer and founder of Meria Productions. Her credits include Variations on a Theme (IFFR Tiger Award; South Africa’s 2027 Oscar submission),…<b>Read more →</b></span></span></span>
         </button>
         <b>Annemarie du Plessis</b><span>Producer · Meria Productions</span>
       </li>
@@ -1186,7 +1189,7 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="6-0" aria-label="About Dianne Du Toit Albertze">
-          <span class="pic"><span class="slot" data-src="images/people/dianne-du-toit-albertze.webp" data-alt="Dianne Du Toit Albertze" data-done="1"><img src="images/people/dianne-du-toit-albertze.webp" width="799" height="1200" decoding="async" alt="Dianne Du Toit Albertze" loading="eager"></span><span class="over"><span>Dianne Du Toit Albertze is an award-winning writer from Namaqualand. She studied drama at Stellenbosch University, and completed her honours degree in directing in 2018.…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/dianne-du-toit-albertze.webp" data-alt="Dianne Du Toit Albertze" data-done="1"><img src="images/people/dianne-du-toit-albertze.webp" width="799" height="1200" srcset="kc-dianne-du-toit-albertze-b165cb82.webp 370w, images/people/dianne-du-toit-albertze.webp 799w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Dianne Du Toit Albertze" loading="eager" fetchpriority="low"></span><span class="over"><span>Dianne Du Toit Albertze is an award-winning writer from Namaqualand. She studied drama at Stellenbosch University, and completed her honours degree in directing in 2018.…<b>Read more →</b></span></span></span>
         </button>
         <b>Dianne Du Toit Albertze</b><span>Young Critics Curator</span>
       </li>
@@ -1197,55 +1200,55 @@ paintHome(document.getElementById('bg-home'));
     <ul class="cards">
       <li class="card">
         <button class="pic-btn" data-person="7-0" aria-label="About Nasleen Serion">
-          <span class="pic"><span class="slot" data-src="images/people/nasleen-serion.webp" data-alt="Nasleen Serion" data-done="1"><img src="images/people/nasleen-serion.webp" width="576" height="768" decoding="async" alt="Nasleen Serion" loading="eager"></span><span class="over"><span>I’m Nasleen Serion from Kharkams, and being a mother has taught me to stay alert and look after others. I joined Kraal Curation to help our community and visitors feel…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/nasleen-serion.webp" data-alt="Nasleen Serion" data-done="1"><img src="images/people/nasleen-serion.webp" width="576" height="768" srcset="kc-nasleen-serion-99f7bce9.webp 370w, images/people/nasleen-serion.webp 576w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Nasleen Serion" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Nasleen Serion from Kharkams, and being a mother has taught me to stay alert and look after others. I joined Kraal Curation to help our community and visitors feel…<b>Read more →</b></span></span></span>
         </button>
         <b>Nasleen Serion</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-1" aria-label="About Benjamen Gal">
-          <span class="pic"><span class="slot" data-src="images/people/benjamen-gal.webp" data-alt="Benjamen Gal" data-done="1"><img src="images/people/benjamen-gal.webp" width="800" height="1071" decoding="async" alt="Benjamen Gal" loading="eager"></span><span class="over"><span>I’m Benjamen Gal, a 36-year-old from the Kamiesberg, and I greet you in the name of Christ. I love art in all its forms and am eager to learn new things and build my…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/benjamen-gal.webp" data-alt="Benjamen Gal" data-done="1"><img src="images/people/benjamen-gal.webp" width="800" height="1071" srcset="kc-benjamen-gal-c051fa9f.webp 370w, images/people/benjamen-gal.webp 800w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Benjamen Gal" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Benjamen Gal, a 36-year-old from the Kamiesberg, and I greet you in the name of Christ. I love art in all its forms and am eager to learn new things and build my…<b>Read more →</b></span></span></span>
         </button>
         <b>Benjamen Gal</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-2" aria-label="About Nazle-Ann Nero">
-          <span class="pic"><span class="slot" data-src="images/people/nazle-ann-nero.webp" data-alt="Nazle-Ann Nero" data-done="1"><img src="images/people/nazle-ann-nero.webp" width="715" height="939" decoding="async" alt="Nazle-Ann Nero" loading="eager"></span><span class="over"><span>I’m Nazle-Ann Nero, a volunteer at Kraal Curation. I joined because I believe everyone’s story deserves to be heard. I help wherever I can, whether that means supporting…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/nazle-ann-nero.webp" data-alt="Nazle-Ann Nero" data-done="1"><img src="images/people/nazle-ann-nero.webp" width="715" height="939" srcset="kc-nazle-ann-nero-b0a2938b.webp 370w, images/people/nazle-ann-nero.webp 715w" sizes="(max-width: 560px) calc(50.70vw - 36.50px), 204px" decoding="async" alt="Nazle-Ann Nero" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Nazle-Ann Nero, a volunteer at Kraal Curation. I joined because I believe everyone’s story deserves to be heard. I help wherever I can, whether that means supporting…<b>Read more →</b></span></span></span>
         </button>
         <b>Nazle-Ann Nero</b><span>Volunteer</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-3" aria-label="About Boldwin van Niekerk">
-          <span class="pic"><span class="slot" data-src="images/people/boldwin-van-niekerk.webp" data-alt="Boldwin van Niekerk" data-done="1"><img src="images/people/boldwin-van-niekerk.webp" width="800" height="1061" decoding="async" alt="Boldwin van Niekerk" loading="eager"></span><span class="over"><span>I’m Boldwin van Niekerk, a friendly and helpful 30-year-old born in Kharkams. I care for others and joined Kraal Curation to help people feel safe and welcome. I want to…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/boldwin-van-niekerk.webp" data-alt="Boldwin van Niekerk" data-done="1"><img src="images/people/boldwin-van-niekerk.webp" width="800" height="1061" srcset="kc-boldwin-van-niekerk-175b5589.webp 370w, images/people/boldwin-van-niekerk.webp 800w" sizes="(max-width: 560px) calc(50.21vw - 36.15px), 202px" decoding="async" alt="Boldwin van Niekerk" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Boldwin van Niekerk, a friendly and helpful 30-year-old born in Kharkams. I care for others and joined Kraal Curation to help people feel safe and welcome. I want to…<b>Read more →</b></span></span></span>
         </button>
         <b>Boldwin van Niekerk</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-4" aria-label="About Machelle Jafta">
-          <span class="pic"><span class="slot" data-src="images/people/machelle.webp" data-alt="Machelle Jafta" data-done="1"><img src="images/people/machelle.webp" width="612" height="816" decoding="async" alt="Machelle Jafta" loading="eager"></span><span class="over"><span>I’m Machelle Jafta, and I’m dependable and enjoy working with people. I love art, stories and memories. I want to be part of Kraal Curation so I can work and learn…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/machelle.webp" data-alt="Machelle Jafta" data-done="1"><img src="images/people/machelle.webp" width="612" height="816" srcset="kc-machelle-2382e337.webp 370w, images/people/machelle.webp 612w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Machelle Jafta" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Machelle Jafta, and I’m dependable and enjoy working with people. I love art, stories and memories. I want to be part of Kraal Curation so I can work and learn…<b>Read more →</b></span></span></span>
         </button>
         <b>Machelle Jafta</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-5" aria-label="About Angwin Engelbrecht">
-          <span class="pic"><span class="slot" data-src="images/people/angwin-engelbrecht.webp" data-alt="Angwin Engelbrecht" data-done="1"><img src="images/people/angwin-engelbrecht.webp" width="427" height="1200" decoding="async" alt="Angwin Engelbrecht" loading="eager"></span><span class="over"><span>I’m Angwin Engelbrecht, a 26-year-old from Kharkams. I joined Kraal Curation because of my love for art and for children. I thank our Heavenly Father for making this…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/angwin-engelbrecht.webp" data-alt="Angwin Engelbrecht" data-done="1"><img src="images/people/angwin-engelbrecht.webp" width="427" height="1200" srcset="kc-angwin-engelbrecht-8418babe.webp 370w, images/people/angwin-engelbrecht.webp 427w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Angwin Engelbrecht" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Angwin Engelbrecht, a 26-year-old from Kharkams. I joined Kraal Curation because of my love for art and for children. I thank our Heavenly Father for making this…<b>Read more →</b></span></span></span>
         </button>
         <b>Angwin Engelbrecht</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-6" aria-label="About Penelopé Isacks">
-          <span class="pic"><span class="slot" data-src="images/people/penelope-isacks.webp" data-alt="Penelopé Isacks" data-done="1"><img src="images/people/penelope-isacks.webp" width="800" height="1067" decoding="async" alt="Penelopé Isacks" loading="eager"></span><span class="over"><span>I’m Penelopé Isacks from Kharkams. I joined Kraal Curation because it brings our community together. It gives me a chance to learn more about our culture and heritage. I…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/penelope-isacks.webp" data-alt="Penelopé Isacks" data-done="1"><img src="images/people/penelope-isacks.webp" width="800" height="1067" srcset="kc-penelope-isacks-4920fbf8.webp 370w, images/people/penelope-isacks.webp 800w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Penelopé Isacks" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Penelopé Isacks from Kharkams. I joined Kraal Curation because it brings our community together. It gives me a chance to learn more about our culture and heritage. I…<b>Read more →</b></span></span></span>
         </button>
         <b>Penelopé Isacks</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-7" aria-label="About Simone Cupido">
-          <span class="pic"><span class="slot" data-src="images/people/simone-cupido.webp" data-alt="Simone Cupido" data-done="1"><img src="images/people/simone-cupido.webp" width="800" height="1067" decoding="async" alt="Simone Cupido" loading="eager"></span><span class="over"><span>I’m Simone Cupido, a 21-year-old from Kharkams. I joined Kraal Curation because I love our community and its history. I want to help keep our stories, art and heritage…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/simone-cupido.webp" data-alt="Simone Cupido" data-done="1"><img src="images/people/simone-cupido.webp" width="800" height="1067" srcset="kc-simone-cupido-0d112ff2.webp 370w, images/people/simone-cupido.webp 800w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Simone Cupido" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Simone Cupido, a 21-year-old from Kharkams. I joined Kraal Curation because I love our community and its history. I want to help keep our stories, art and heritage…<b>Read more →</b></span></span></span>
         </button>
         <b>Simone Cupido</b><span>Kharkams team</span>
       </li>
       <li class="card">
         <button class="pic-btn" data-person="7-8" aria-label="About Vernito Cloete">
-          <span class="pic"><span class="slot" data-src="images/people/vernito-cloete.webp" data-alt="Vernito Cloete" data-done="1"><img src="images/people/vernito-cloete.webp" width="800" height="1066" decoding="async" alt="Vernito Cloete" loading="eager"></span><span class="over"><span>I’m Vernito Cloete, a 20-year-old from Kharkams. I’m part of the local community and joined Kraal Curation to understand the project more deeply. I want to get involved…<b>Read more →</b></span></span></span>
+          <span class="pic"><span class="slot" data-src="images/people/vernito-cloete.webp" data-alt="Vernito Cloete" data-done="1"><img src="images/people/vernito-cloete.webp" width="800" height="1066" srcset="kc-vernito-cloete-b4d863d9.webp 370w, images/people/vernito-cloete.webp 800w" sizes="(max-width: 560px) calc(50.00vw - 36.00px), 201px" decoding="async" alt="Vernito Cloete" loading="eager" fetchpriority="low"></span><span class="over"><span>I’m Vernito Cloete, a 20-year-old from Kharkams. I’m part of the local community and joined Kraal Curation to understand the project more deeply. I want to get involved…<b>Read more →</b></span></span></span>
         </button>
         <b>Vernito Cloete</b><span>Kharkams team</span>
       </li>
@@ -1314,8 +1317,6 @@ paintHome(document.getElementById('bg-home'));
    LINKS YOU CAN CHANGE
    webtickets   Your Webtickets event page (replace with the event link once it exists).
    donate       Link for donating a festival pass. Leave "" to use the Webtickets link.
-   script       Where people buy the Kraal script (e.g. a Payhip, Gumroad, PayFast or SnapScan link).
-                Leave "" to show "Script sales open soon".
    oralStories  Shared Google Drive folder with the oral story field recordings. Leave "" until they go public:
                 the window then says they are available from 18 December 2026.
                 (The recordings are being gathered in the "Fieldwork Recordings Voice" folder:
@@ -1332,7 +1333,6 @@ paintHome(document.getElementById('bg-home'));
 const LINKS = {
   webtickets: "https://www.webtickets.co.za/v2/event.aspx?itemid=1607745473",
   donate: "",
-  script: "",
   oralStories: "",
   kraalGallery: "https://drive.google.com/drive/folders/191R44QediGTZWM29QUYbQ-RYLJqLkLAT",
   youngCritics: "",
@@ -1634,7 +1634,7 @@ const REVIEWS = [
         <p>Het jy al ooit gewonder hoekom die song van Mariah Carey <em>Always Be My Baby</em> jou hart kan vasvang? As die taxi in die hoofstraat van Manenberg verby ry en jy hoor, “don’t you know you can’t escape me” dan weet jy hier gaan jy vasgevang bly van begin tot einde.</p>
         <p>Darion Adams is alleen op die verhoog.<br>
         Van die heel eerste oomblik wat die film begin wonder kykers dadelik wat agter sy danspassies, lekker musiek en beelde van verskillende dele van Manenberg (Adams se grootwordplek en tuiste) op die skerm skuil. Wanneer jy my naam hoor skop af met beelde wat op ‘n groot skerm speel van ‘n besige buurt in Manenberg vol sinkhokkies, stowwerige paaie, wapperende wasgoed en kinders wat sokker speel.</p>
-        <figure class="review-image"><img src="images/reviews/dansfilm-1.jpg" width="2027" height="3040" decoding="async" fetchpriority="high" alt="Darion Adams tydens ‘n verhoogmoment van Wanneer jy my naam hoor"></figure>
+        <figure class="review-image"><img src="images/reviews/dansfilm-1.jpg" width="2027" height="3040" srcset="kc-dansfilm-1-fc7e6bfa.webp 1100w, images/reviews/dansfilm-1.jpg 2027w" sizes="(max-width: 700px) 100vw, 700px" decoding="async" fetchpriority="high" alt="Darion Adams tydens ‘n verhoogmoment van Wanneer jy my naam hoor"></figure>
         <p>Adams het ‘n microphone aan sy klere vas waarmee verskillende geluide gemaak word.<br>
         Dit vir my geklink soos gunshots, dan weer soos iemand wat drums speel. Soos die film verder gaan het die geluid weer geklink soos iemand wat klomp. Wat my aandag die heeltyd getrek het is Adams se skaduwee wat oor alles val. Asof hy met sy eie shadow kommunikeer. Deur sy kragtige dansbewegings en die slim gebruik van projeksie wat regte strate en huise op van sy woonbuurt op die agtergrond wys. Dit toon vir ons hoe mense se geskiedenis en herinneringe in hulle lewens vasgevang sit. Elke sprong, balans-toertjie op die stel, wat slegs bestaan uit ‘n tafel wat uitmekaar gehaal kan word, en stil oomblikke op die gestroopte verhoog vertel ‘n storie sonder dat een woord gesê word.</p>
         <p>Daar was like baie recycling werk gewees. Die balansering van die tafel wat Adams beoefen herinner ons hoe baie van sy plek aan hom vasklou en hy moet vashou. Elke keer wanneer hy aan die tafelpoot vashou dan val hy heeltyd, wat vir my wil sê dat Darion uit die omstandighede wil uitkom, maar dan is daar net weer iets wat hom terughou. Een van die sterkste gedeeltes van die vertoning is die fokus op gewone mense van Manenberg wat daagliks herwinning doen en afval uitsorteer. Dit mag dalk net na vullis lyk, maar dit wys hoe hardwerkend hierdie mense is om te oorleef. Vir my pas dit perfek by Darion Adams se choreografie in Wanneer Jy My Naam Hoor want net soos herwinbare materiaal nuwe produkte maak en nuwe waarde kry, wys Adams dat die mense van Manenberg nie weggooi goed is nie, maar mense met waardigheid en stories wat gehoor moet word.</p>
@@ -1701,14 +1701,14 @@ const REVIEWS = [
         <p><strong>Movie: Variasies op ‘n tema. Met: Hettie Farmer, o.a. Regisseurs en draaiboekskrywers: Jason Jacobs en Devon Delmar. Vervaardigers: Annemarie du Plessis, Jason Jacobs, Devon Delmar, Mira Mendel en Nikkie Thie. Produksiehuise:  Kraal Stories (Suid-Afrika), Meria Produksies (Suid-Afrika) en Interakt (Nederland). Cinematographer: Gray Kotzé. Editing: Devon Delmar. Produksie-ontwerper: Cleveland Hopp. Klankbaan. Mikhaila Alyssa Smith.</strong></p>
         <p class="review-verse"><em>jy sal maklik die diamant van ‘n dorp mis </em><br><em>as jy toelaat dat die stroom vannie N7 jou wegspoel </em><br><em>maar as jy jou hart oopmaak sal die gees jou na die indraai lei</em><br><em>kronkelpaaie na genesing</em><br><em>profete gemaak van klip </em><br><em>en ‘n roepstem van die veld wat jou verewig sal bybly</em></p>
         <p>Die movie speel af innie versteekte heilplek wat so tussen Garies en Kamieskroon lê.</p>
-        <figure class="review-image"><img src="images/reviews/variations-landscape.jpg" width="3840" height="1440" decoding="async" fetchpriority="high" alt="Namakwalandse berglandskap by sonsondergang"></figure>
+        <figure class="review-image"><img src="images/reviews/variations-landscape.jpg" width="3840" height="1440" srcset="kc-variations-landscape-23132d13.webp 1100w, images/reviews/variations-landscape.jpg 3840w" sizes="(max-width: 700px) 100vw, 700px" decoding="async" fetchpriority="high" alt="Namakwalandse berglandskap by sonsondergang"></figure>
         <p>‘n Heilige kalmte sak oor jou as die film begin speel. ‘n Gebed waarvoor jy jou oё moet oophou en luister na die seёn wat volg.</p>
         <p>Op 18 Julie 1941 het Petrus die krom stofpaaie van Kharkams virrie weermag gegroet. En is nie net ‘n pak jou hart op saak nie. Is ‘n saak van jou binnegoed soos ‘n oorvol koffer toedruk en vlug. Vêr vannie roesbruin berge ennie vlaktes vol geheime. Issie asof Petrus enige keuse gehad het nie. En toe die ou guy terug keer toe is sy kop vol krake, herinnering-haakplekke. Slegs met twee goed as beloning:</p>
         <p>‘n paar leerskoene en ‘n fiets.</p>
         <p>Daarem ook meer as dit.</p>
         <p>Bloed.</p>
         <p>En een van daarie afstammelinge is Hettie Farmer, ‘n kleinveeboer in Kharkams. Haar verhaal is die vlegsel wat die film saambind. Sy het ‘n ongelooflike innerlike krag wat die movie grond van begin tot einde.</p>
-        <figure class="review-image"><img src="images/reviews/variations-hettie.jpg" width="3840" height="1440" decoding="async" fetchpriority="high" alt="Hettie Farmer in die Namakwalandse berglandskap"></figure>
+        <figure class="review-image"><img src="images/reviews/variations-hettie.jpg" width="3840" height="1440" srcset="kc-variations-hettie-3d690414.webp 1100w, images/reviews/variations-hettie.jpg 3840w" sizes="(max-width: 700px) 100vw, 700px" decoding="async" fetchpriority="high" alt="Hettie Farmer in die Namakwalandse berglandskap"></figure>
         <p>Ons kry die dorp op sy koudste.</p>
         <p>Is dit dam vir jou ‘n saak van xhokombers op xhokombers. Flitse van die dorp word soos still lives aan ons opgedis. Die twee donkies, Ouboet en Takkies. Die watertenk innie hoofpad as samekoms van nuus innie dorp, maar ook van xhouboe geire aanvang. Hier hoor ons virrie eerste van die blou vorms. En hulle wil ingevul wees. Dis mos nou vir bloedlyne van soldate wie in die tweede wêreld oorlog baklei het. Maar dis omtrint ‘n troewel saak, julle! Die vorms word gepos, met aansoekfooie, mind you, maar dololo wat terugkom.</p>
         <p>En die dorp wag, wag, wag, maar uitkoms kom nooit uit nie.</p>
@@ -1749,7 +1749,7 @@ const REVIEWS = [
         <h3>Onderhoud: Adrian van Wyk</h3>
         <p><strong>‘n Cypher vir die klanke vannie Kaap</strong></p>
         <p class="review-by"><strong>Deur: Dianne Albertze</strong></p>
-        <figure class="review-image"><img src="images/people/adrian-van-wyk.webp" width="800" height="518" decoding="async" fetchpriority="high" alt="Adrian van Wyk" data-source=""></figure>
+        <figure class="review-image"><img src="images/people/adrian-van-wyk.webp" width="800" height="518" srcset="kc-adrian-van-wyk-e200071f.webp 718w, images/people/adrian-van-wyk.webp 800w" sizes="(max-width: 700px) 100vw, 700px" decoding="async" fetchpriority="high" alt="Adrian van Wyk" data-source=""></figure>
         <p><strong><em>Film is 'n kragtige medium om tyd te </em><em>freeze</em><em> en die skoonheid in die alledaagse te wys</em><em>, sê Adrian van Wyk, d</em><em>ie elke dag goed wat so </em><em>mystic</em><em> is, was vir ons baie belangrik.</em></strong></p>
         <p>Die Young Critics Curator, Dianne Albertze het onlangs gechat met een vannie directors vir Notes from the underground, Adrian van Wyk, ‘n grootgees innie Hip Hop en film industrie in ons land. Maar daar’s ‘n anner spesiale ding aan hom ook. Die einste Adrian se pa-goed is van Kharkams. So die film kom as te ware huistoe!</p>
         <p>DIANNE: Adrian, baie geluk met n insightful en layered film. Wat het jou inspire om die projek aan te pak?</p>
@@ -1962,13 +1962,35 @@ const WINS = {
       <p><b>Mon, 14 Dec 2026 | 14:30 – 16:00</b><br>Theatre Performance 1: Die Lyf Onthou followed by Wanne jy my naam hoor  + Post-Screening Conversation</p>
       <p><b>Thu, 17 Dec 2026 | 10:00 – 12:00</b><br>Children's Storytelling Morning &amp; Theatre Performance 3: Miché van Wyk</p>
     </div>`, status: 'Page 1 of 1' },
+  kraalEft: { t: 'Kraal-payment.txt', g: 'file:txt', w: 488, status: 'Kraal · Jason Jacobs · EFT', body: () => `
+    <div class="well doc kc-eft">
+      <h3>Kraal <em>· Pay by EFT</em></h3>
+      <p>Use these details in your banking app to pay for the full script.</p>
+      <dl>
+          <dt>Account holder</dt><dd class="kc-number">JASON JACOBS (PTY) LTD</dd>
+          <dt>Bank</dt><dd class="kc-number">Nedbank</dd>
+          <dt>Account type</dt><dd class="kc-number">Current account</dd>
+          <dt>Account number</dt><dd class="kc-number">1195872208</dd>
+          <dt>Branch code</dt><dd class="kc-number">198765</dd>
+          <dt>Amount</dt><dd class="kc-number">R120.00</dd>
+      </dl>
+      <p>Email your proof of payment to<br><a href="mailto:hello@jasonjacobs.art?subject=Kraal%20script">hello@jasonjacobs.art</a></p>
+      <p>Include your name and delivery email address. We’ll send the PDF once payment is confirmed.</p>
+      <a class="btn95" download href="Kraal-payment.txt">Save payment details (.txt)</a>
+    </div>` },
   kraal: { t: 'Kraal.pdf', g: 'file:pdf', w: 540, body: () => `
     <div class="doc">
       <h3>kraal <em>by jason jacobs</em></h3>
       <p><i>Kraal</i> is the theatre production by Jason Jacobs, the 2026 Standard Bank Young Artist for Theatre, that Kraal Curation grows from.</p>
       <h3>the <em>script</em></h3>
-      <p>Own a copy of the script for <i>Kraal</i>.</p>
-      ${LINKS.script ? linkBtn('script', 'Buy the script', 'default') : '<p class="soonnote"><b>Script sales open soon.</b></p>'}
+      <div class="kc-offer">
+        <a href="Kraal-preview.pdf" target="_blank" rel="noopener">Read pages 1–10 free</a>
+        <div class="kc-divider" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a4 4 0 0 1 8 0v3M2 8h12v9H2zM8 11v3"/></svg></div>
+        <strong>Continue reading Kraal</strong>
+        <p>Get all 21 pages for a one-time payment of R120.</p>
+        <button class="btn95 default" data-open="kraalEft" aria-haspopup="dialog">Pay R120 by EFT</button>
+        <small>We’ll email the script once payment is confirmed.</small>
+      </div>
       <h3>photo <em>gallery</em></h3>
       <p><i>Kraal</i> at the National Arts Festival, Makhanda. Click a photo to open it.</p>
       ${driveId(LINKS.kraalGallery) ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.kraalGallery)}#grid" title="Kraal at the National Arts Festival: photos" loading="lazy"></iframe></div>
@@ -2005,6 +2027,7 @@ const WINS = {
     </ul>
     ${driveId(LINKS.youngCritics) ? `<div class="well drive-embed"><iframe src="https://drive.google.com/embeddedfolderview?id=${driveId(LINKS.youngCritics)}#list" title="Young Critics reviews" loading="lazy"></iframe></div>` : ''}`,
     init(el) {
+      if (!limitData) for (const review of REVIEWS) warmReview(review, 'low');
       el.querySelector('.review-list').addEventListener('click', event => {
         const link = event.target.closest('a');
         if (link && link.hash === location.hash) followTaskbarLink();
@@ -2177,7 +2200,18 @@ function paintSub(cv) {
   dither(ctx, w, h, 6);
 }
 
-paintSub(document.getElementById('bg-sub'));
+const ticketsCanvas = document.getElementById('bg-sub');
+if (location.hash === '#tickets' || !('IntersectionObserver' in window)) {
+  paintSub(ticketsCanvas);
+} else {
+  const drawTickets = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      drawTickets.disconnect();
+      paintSub(ticketsCanvas);
+    }
+  }, {rootMargin: '1200px'});
+  drawTickets.observe(ticketsCanvas);
+}
 
 paintGlyphs(); fillSlots();
 const homeTaskbar = document.getElementById('home-taskbar');
@@ -2211,43 +2245,44 @@ homeTaskbar.addEventListener('click', event => {
   event.preventDefault();
   followTaskbarLink();
 });
-// Warm the same URLs that the review windows and photo wall display.
-const photoCache = new Map();
-function warmPhoto(src, priority = 'low') {
-  const photo = photoCache.get(src) || new Image();
-  if (priority === 'high' || !photo.src) photo.fetchPriority = priority;
-  if (!photo.src) photo.src = src;
-  photoCache.set(src, photo);
+// Use the same responsive image choices in the warm-up and the open window.
+const warmImages = new Map();
+const network = navigator.connection;
+const limitData = network?.saveData || ['slow-2g', '2g'].includes(network?.effectiveType);
+function warmPhoto(src, priority = 'low', img) {
+  if (limitData) return;
+  let photo = warmImages.get(src);
+  if (!photo) {
+    photo = new Image();
+    warmImages.set(src, photo);
+    photo.fetchPriority = priority;
+    if (img?.srcset) { photo.sizes = img.sizes; photo.srcset = img.srcset; }
+    photo.src = src;
+  } else if (priority === 'high') photo.fetchPriority = priority;
 }
 function warmReview(review, priority) {
-  for (const match of review.content.matchAll(/<img src="([^"]+)"/g)) warmPhoto(match[1], priority);
+  const template = document.createElement('template');
+  template.innerHTML = review.content;
+  for (const img of template.content.querySelectorAll('img')) warmPhoto(img.getAttribute('src'), priority, img);
 }
-function warmWall() {
-  for (let i = 1; i <= 20; i++) warmPhoto('museum/wall-' + String(i).padStart(2,'0') + '.webp');
-}
-function anticipatePhoto(event) {
-  const target = event.target.closest('a[href^="#review-"], a[href="#personal-reflectance"], [data-win="museum"], [data-view], [data-person]');
-  if (!target) return;
-  const review = REVIEWS.find(r => '#' + r.id === target.hash);
+function anticipatePhoto(e) {
+  const item = e.target.closest('.review-list a, [data-view], [data-person]');
+  if (!item || (e.relatedTarget instanceof Node && item.contains(e.relatedTarget))) return;
+  const review = REVIEWS.find(r => '#' + r.id === item.hash);
   if (review) warmReview(review, 'high');
-  if (target.dataset.win === 'museum') warmWall();
-  const src = target.dataset.view || target.querySelector('.slot')?.dataset.src;
+  const src = item.dataset.view || item.querySelector('.slot')?.dataset.src;
   if (src) warmPhoto(src, 'high');
 }
 document.addEventListener('pointerover', anticipatePhoto);
 document.addEventListener('focusin', anticipatePhoto);
-const connection = navigator.connection;
-if (!connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType)) {
+if ('IntersectionObserver' in window) {
   const priority = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
       entry.target.fetchPriority = 'high';
       priority.unobserve(entry.target);
     }
-  }, { rootMargin: '350px' });
+  }, {rootMargin: '650px'});
   document.querySelectorAll('.slot img').forEach(img => priority.observe(img));
-  for (const review of REVIEWS) warmReview(review, '#' + review.id === location.hash ? 'high' : 'low');
-  for (const src of ['images/carissa.jpg','images/workshops.jpg','images/closing-celebration.jpg','images/poster.jpg','standard-bank-88bb474d.webp']) warmPhoto(src);
-  warmWall();
 }
 window.addEventListener('hashchange', followTaskbarLink);
 followTaskbarLink();
