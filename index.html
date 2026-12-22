@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#b7b3d9">
+<style>html{color-scheme:only light;background:#b7b3d9}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kraal Curation</title>
 <link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACN0lEQVR42u2doU4DURBFW8IHYNB1kOCx5QtwdVhwCNB8BAgctXU4JApShycBV43hD0DviE4m82Z3Znuu22zSlNzMuXNf22U6SabDg5O/yNf/+f2cZvp79yYIAzAADaZwHlqZ/nxxGfp+FqtlqsxgAkAQBqAxZYDG/GjGR2dE60xgAkAQBqDKGSCZn53xrTPCmwlMAAjCAFQpA8bG/Pnj7db779f3oZnABIAgDECZM6A184/OTjvX328fqZivqXUmMAEgCAPQgNrXmO+VxvyhM8HLfGuGykxgAkAQBqBMPcC791djvuwFXuZbewETAIIwAGXqAV5lY7717Cc6E5gAEIQwIFMPqPYZr/c83ytvJshewASAIAxAY+oBfTNdMrnvjPjabDrXx7PZ1vtMAAhCGLBLGWBlsnXPjma+9n4k89X7ayYABCEMGE8GRDN+aMk9/urloXP9dH5DDwBBCAN2NgP6Znrfe795z6cHgCCEATuUAdWZb93j50pPoAeAIIQBhdT89wHZmO/tKd7vivL7ABCEMIAeEMd8jcnWPV0727G+PhMAghAGVO4BUt5ekP0z5NZ7vxQ9AAQhDMjcAySjtEwY+uzGu+dHn/fzzDgQhDCgUg/Q5P28wPus5ux7P8+OBkEIAyr3AE2ScYvV0pQJGmMlk63f24k+779bv7qYzwSAIIQBlXuAtSdI8b8kmQAQhDBgvBlgzQQtI1qf98s93tp7mAAQhDCADMiTGVZFM50JAEEIAwrpH1a+DN7IrpIJAAAAAElFTkSuQmCC">
@@ -14,12 +17,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap">
-<link rel="stylesheet" href="./museum/museum.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="./museum/museum.css">
+<noscript><link rel="stylesheet" href="./museum/museum.css"></noscript>
 <style>
 /* Layout: four "pages" like the Canva file: a dusk desktop of clickable files, a typewriter programme with two-tone headings and red date tags, sky-placeholder creative cards, and a subscribe dialog. Single deliberate retro look. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #ffffff;
   --ink: #000000;
   --head: #323232;
@@ -89,7 +94,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 }
 
 /* ---------- Desktop pages ---------- */
-.desk { position: relative; overflow: hidden; aspect-ratio: 1366 / 768; min-height: 600px; isolation: isolate; background: #2b2140; }
+.desk { position: relative; overflow: hidden; aspect-ratio: 1366 / 768; min-height: 600px; isolation: isolate; background: linear-gradient(#b7b3d9, #d9b2c4 42%, #f0b48a 62%, #f6c46e 74%, #8f6f93 75%, #5e4368 82%, #36263f 89%, #231829 90%); }
 .desk-sub { background: #0f2a36; }
 .desk .bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .desk .bg-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
@@ -508,6 +513,242 @@ a.btn95 { text-decoration: none; }
     <path fill="#30222e" d="M13 10h3v1h1v5h-5v-5h1z" />
     <path fill="#97634b" d="M11 10h1v4h-1z" />
   </svg>
+<script>
+/* ---------------- Dithered desktop wallpapers ---------------- */
+const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+function dither(ctx, w, h, levels, strength = 1) {
+  const img = ctx.getImageData(0, 0, w, h), d = img.data, L = levels - 1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, t = (BAYER[y & 3][x & 3] + 0.5) / 16 - 0.5;
+    for (let c = 0; c < 3; c++) {
+      const original = d[i + c];
+      const quantized = Math.max(0, Math.min(L, Math.round(original / 255 * L + t))) * 255 / L;
+      d[i + c] = original + (quantized - original) * strength;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function ridge(ctx, w, h, base, amp, seed, color, domes) {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, h);
+  for (let x = 0; x <= w; x++) {
+    let y = base + Math.sin(x * 0.021 + seed) * amp + Math.sin(x * 0.057 + seed * 2) * amp * 0.45 + Math.sin(x * 0.13 + seed) * amp * 0.12;
+    (domes || []).forEach(([cx, r, ht]) => { const dx = (x - cx) / r; if (Math.abs(dx) < 1) y = Math.min(y, base - ht * Math.sqrt(1 - dx * dx)); });
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+}
+const CAMPFIRE_COLORS = { r: '#cf4935', o: '#ff8b36', y: '#ffd35f', w: '#fff1bd' };
+const CAMPFIRE_FRAMES = [
+  [
+    '.............',
+    '........y....',
+    '.....r.......',
+    '.....o.......',
+    '....ro.......',
+    '....ror......',
+    '....roor.....',
+    '...rooor.....',
+    '...rooyor....',
+    '..rrooyor....',
+    '..rooyyoor...',
+    '..rooyyyoor..',
+    '..rooywyor...',
+    '...roywyor...',
+    '...royyyor...',
+    '...rooooor...',
+    '....rrrrr....'
+  ],
+  [
+    '.........o...',
+    '.............',
+    '.......r.....',
+    '......ro.....',
+    '......oor....',
+    '.....roor....',
+    '....rroor....',
+    '....rooyor...',
+    '...rooyyor...',
+    '..rrooyyor...',
+    '..rooyyyor...',
+    '..roywyyor...',
+    '..roywyoor...',
+    '...royyor....',
+    '...rooyoor...',
+    '...rooooor...',
+    '....rrrrr....'
+  ],
+  [
+    '.............',
+    '...o.........',
+    '........r....',
+    '........or...',
+    '.......ror...',
+    '......roor...',
+    '......roor...',
+    '....rrooyor..',
+    '....rooyyor..',
+    '...rooyyyor..',
+    '...roywyyor..',
+    '..rooywyyor..',
+    '..rooywyoor..',
+    '...royyyor...',
+    '...rooyoor...',
+    '...rooooor...',
+    '....rrrrr....'
+  ],
+  [
+    '..r..........',
+    '.............',
+    '........y....',
+    '....r........',
+    '....or.......',
+    '....oor.r....',
+    '...rooror....',
+    '...roooyor...',
+    '...rooyyor...',
+    '..rooyyyor...',
+    '..roywyyor...',
+    '..roywyyor...',
+    '..rooywyoor..',
+    '...royyyor...',
+    '...rooyoor...',
+    '...rooooor...',
+    '....rrrrr....'
+  ],
+  [
+    '.............',
+    '.............',
+    '......o......',
+    '....r........',
+    '...ro........',
+    '...oor.......',
+    '...roor......',
+    '...rooor.....',
+    '..rooyoor....',
+    '..rooyyoor...',
+    '..roywyoor...',
+    '..roywyyor...',
+    '...roywyoor..',
+    '...royyyor...',
+    '...rooyoor...',
+    '...rooooor...',
+    '....rrrrr....'
+  ]
+];
+const HOME_KRAAL = { x: 110, y: 181 };
+
+function positionHomeKraal(cv) {
+  const home = cv.parentElement;
+  const kraal = home.querySelector('.home-kraal');
+  const observer = new ResizeObserver(() => {
+    const { width, height } = home.getBoundingClientRect();
+    const scale = Math.max(width / cv.width, height / cv.height);
+    const defaultOffset = (width - cv.width * scale) * .25;
+    const fireRight = (HOME_KRAAL.x + 10) * scale;
+    const gap = 10;
+    const rightInset = Math.max(12, width * .04);
+    const maxLeft = width - kraal.getBoundingClientRect().width - rightInset;
+    const left = Math.min(defaultOffset + fireRight + gap, maxLeft);
+    home.style.setProperty('--home-fire-crop', `${left - fireRight - gap}px`);
+    home.style.setProperty('--home-kraal-x', `${left}px`);
+  });
+  observer.observe(home);
+  observer.observe(kraal);
+  return () => observer.disconnect();
+}
+
+function animateCampfire(cv, ctx) {
+  const { x, y } = HOME_KRAAL;
+  const left = x - 3, top = y - 17;
+  const width = CAMPFIRE_FRAMES[0][0].length, height = CAMPFIRE_FRAMES[0].length;
+  ctx.save();
+  ctx.translate(x + 3, y);
+  ctx.scale(1, .32);
+  const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 24);
+  glow.addColorStop(0, 'rgba(248,146,80,.38)');
+  glow.addColorStop(.48, 'rgba(225,113,72,.17)');
+  glow.addColorStop(1, 'rgba(225,113,72,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(-24, -24, 48, 48);
+  ctx.restore();
+
+  ctx.fillStyle = '#4c2b31';
+  ctx.fillRect(x - 2, y + 1, 12, 1);
+  ctx.fillStyle = '#bd5c3b';
+  ctx.fillRect(x - 1, y, 9, 1);
+  const background = ctx.getImageData(left, top, width, height);
+
+  let frame = 0;
+  function drawFrame() {
+    ctx.putImageData(background, left, top);
+    CAMPFIRE_FRAMES[frame].forEach((row, dy) => {
+      for (let dx = 0; dx < row.length; dx++) {
+        const color = CAMPFIRE_COLORS[row[dx]];
+        if (!color) continue;
+        ctx.fillStyle = color;
+        ctx.fillRect(left + dx, top + dy, 1, 1);
+      }
+    });
+  }
+  drawFrame();
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  let timer;
+  function updateAnimation() {
+    clearInterval(timer);
+    if (reducedMotion.matches) {
+      frame = 0;
+      drawFrame();
+    } else if (inView && !document.hidden) {
+      timer = setInterval(() => {
+        frame = (frame + 1) % CAMPFIRE_FRAMES.length;
+        drawFrame();
+      }, 140);
+    }
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateAnimation();
+  });
+  observer.observe(cv);
+  reducedMotion.addEventListener('change', updateAnimation);
+  document.addEventListener('visibilitychange', updateAnimation);
+
+  return () => {
+    clearInterval(timer);
+    observer.disconnect();
+    reducedMotion.removeEventListener('change', updateAnimation);
+    document.removeEventListener('visibilitychange', updateAnimation);
+  };
+}
+
+function paintHome(cv) {
+  const w = 342, h = 192; cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#b7b3d9'); sky.addColorStop(.42, '#d9b2c4'); sky.addColorStop(.62, '#f0b48a'); sky.addColorStop(.74, '#f6c46e');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  const sun = ctx.createRadialGradient(214, 136, 2, 214, 136, 40);
+  sun.addColorStop(0, 'rgba(255,236,170,1)'); sun.addColorStop(.25, 'rgba(255,214,130,.7)'); sun.addColorStop(1, 'rgba(255,214,130,0)');
+  ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+  ridge(ctx, w, h, 132, 7, 1.3, '#8f6f93', [[70, 26, 18], [250, 34, 14]]);
+  ridge(ctx, w, h, 146, 5, 3.1, '#5e4368', [[150, 22, 14], [310, 18, 10]]);
+  ridge(ctx, w, h, 160, 4, 5.2, '#36263f', [[40, 14, 8]]);
+  ctx.fillStyle = '#231829'; ctx.fillRect(0, 172, w, h - 172);
+  // granite boulders + bushes
+  [[24, 168, 9, 5], [36, 170, 6, 4], [292, 167, 11, 6], [306, 170, 6, 4], [190, 171, 5, 3]].forEach(([x, y, rx, ry]) => { ctx.fillStyle = '#2c1f33'; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); });
+  // a small stone kraal in the foreground
+  for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; if (a > -0.5 && a < 0.5) continue; ctx.fillStyle = i % 3 ? '#4a3752' : '#5b4663'; ctx.fillRect(Math.round(HOME_KRAAL.x + Math.cos(a) * 18), Math.round(HOME_KRAAL.y + Math.sin(a) * 5), 2, 2); }
+  dither(ctx, w, h, 6, .58);
+  const stopCampfire = animateCampfire(cv, ctx);
+  const stopPositioning = positionHomeKraal(cv);
+  return () => {
+    stopCampfire();
+    stopPositioning();
+  };
+}
+paintHome(document.getElementById('bg-home'));
+</script>
   <nav class="nav gutter" aria-label="Main">
     <a class="title" href="#home">KRAAL CURATION</a>
     <ul>
@@ -1674,239 +1915,6 @@ tick(); setInterval(tick, 30000);
 document.querySelectorAll('[data-link]').forEach(a => { a.href = LINKS[a.dataset.link] || LINKS.webtickets; });
 document.querySelectorAll('[data-social]').forEach(a => { const u = LINKS[a.dataset.social]; if (u) { a.href = u; a.hidden = false; } });
 
-/* ---------------- Dithered desktop wallpapers ---------------- */
-const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-function dither(ctx, w, h, levels, strength = 1) {
-  const img = ctx.getImageData(0, 0, w, h), d = img.data, L = levels - 1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = (y * w + x) * 4, t = (BAYER[y & 3][x & 3] + 0.5) / 16 - 0.5;
-    for (let c = 0; c < 3; c++) {
-      const original = d[i + c];
-      const quantized = Math.max(0, Math.min(L, Math.round(original / 255 * L + t))) * 255 / L;
-      d[i + c] = original + (quantized - original) * strength;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-}
-function ridge(ctx, w, h, base, amp, seed, color, domes) {
-  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, h);
-  for (let x = 0; x <= w; x++) {
-    let y = base + Math.sin(x * 0.021 + seed) * amp + Math.sin(x * 0.057 + seed * 2) * amp * 0.45 + Math.sin(x * 0.13 + seed) * amp * 0.12;
-    (domes || []).forEach(([cx, r, ht]) => { const dx = (x - cx) / r; if (Math.abs(dx) < 1) y = Math.min(y, base - ht * Math.sqrt(1 - dx * dx)); });
-    ctx.lineTo(x, y);
-  }
-  ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
-}
-const CAMPFIRE_COLORS = { r: '#cf4935', o: '#ff8b36', y: '#ffd35f', w: '#fff1bd' };
-const CAMPFIRE_FRAMES = [
-  [
-    '.............',
-    '........y....',
-    '.....r.......',
-    '.....o.......',
-    '....ro.......',
-    '....ror......',
-    '....roor.....',
-    '...rooor.....',
-    '...rooyor....',
-    '..rrooyor....',
-    '..rooyyoor...',
-    '..rooyyyoor..',
-    '..rooywyor...',
-    '...roywyor...',
-    '...royyyor...',
-    '...rooooor...',
-    '....rrrrr....'
-  ],
-  [
-    '.........o...',
-    '.............',
-    '.......r.....',
-    '......ro.....',
-    '......oor....',
-    '.....roor....',
-    '....rroor....',
-    '....rooyor...',
-    '...rooyyor...',
-    '..rrooyyor...',
-    '..rooyyyor...',
-    '..roywyyor...',
-    '..roywyoor...',
-    '...royyor....',
-    '...rooyoor...',
-    '...rooooor...',
-    '....rrrrr....'
-  ],
-  [
-    '.............',
-    '...o.........',
-    '........r....',
-    '........or...',
-    '.......ror...',
-    '......roor...',
-    '......roor...',
-    '....rrooyor..',
-    '....rooyyor..',
-    '...rooyyyor..',
-    '...roywyyor..',
-    '..rooywyyor..',
-    '..rooywyoor..',
-    '...royyyor...',
-    '...rooyoor...',
-    '...rooooor...',
-    '....rrrrr....'
-  ],
-  [
-    '..r..........',
-    '.............',
-    '........y....',
-    '....r........',
-    '....or.......',
-    '....oor.r....',
-    '...rooror....',
-    '...roooyor...',
-    '...rooyyor...',
-    '..rooyyyor...',
-    '..roywyyor...',
-    '..roywyyor...',
-    '..rooywyoor..',
-    '...royyyor...',
-    '...rooyoor...',
-    '...rooooor...',
-    '....rrrrr....'
-  ],
-  [
-    '.............',
-    '.............',
-    '......o......',
-    '....r........',
-    '...ro........',
-    '...oor.......',
-    '...roor......',
-    '...rooor.....',
-    '..rooyoor....',
-    '..rooyyoor...',
-    '..roywyoor...',
-    '..roywyyor...',
-    '...roywyoor..',
-    '...royyyor...',
-    '...rooyoor...',
-    '...rooooor...',
-    '....rrrrr....'
-  ]
-];
-const HOME_KRAAL = { x: 110, y: 181 };
-
-function positionHomeKraal(cv) {
-  const home = cv.parentElement;
-  const kraal = home.querySelector('.home-kraal');
-  const observer = new ResizeObserver(() => {
-    const { width, height } = home.getBoundingClientRect();
-    const scale = Math.max(width / cv.width, height / cv.height);
-    const defaultOffset = (width - cv.width * scale) * .25;
-    const fireRight = (HOME_KRAAL.x + 10) * scale;
-    const gap = 10;
-    const rightInset = Math.max(12, width * .04);
-    const maxLeft = width - kraal.getBoundingClientRect().width - rightInset;
-    const left = Math.min(defaultOffset + fireRight + gap, maxLeft);
-    home.style.setProperty('--home-fire-crop', `${left - fireRight - gap}px`);
-    home.style.setProperty('--home-kraal-x', `${left}px`);
-  });
-  observer.observe(home);
-  observer.observe(kraal);
-  return () => observer.disconnect();
-}
-
-function animateCampfire(cv, ctx) {
-  const { x, y } = HOME_KRAAL;
-  const left = x - 3, top = y - 17;
-  const width = CAMPFIRE_FRAMES[0][0].length, height = CAMPFIRE_FRAMES[0].length;
-  ctx.save();
-  ctx.translate(x + 3, y);
-  ctx.scale(1, .32);
-  const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 24);
-  glow.addColorStop(0, 'rgba(248,146,80,.38)');
-  glow.addColorStop(.48, 'rgba(225,113,72,.17)');
-  glow.addColorStop(1, 'rgba(225,113,72,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(-24, -24, 48, 48);
-  ctx.restore();
-
-  ctx.fillStyle = '#4c2b31';
-  ctx.fillRect(x - 2, y + 1, 12, 1);
-  ctx.fillStyle = '#bd5c3b';
-  ctx.fillRect(x - 1, y, 9, 1);
-  const background = ctx.getImageData(left, top, width, height);
-
-  let frame = 0;
-  function drawFrame() {
-    ctx.putImageData(background, left, top);
-    CAMPFIRE_FRAMES[frame].forEach((row, dy) => {
-      for (let dx = 0; dx < row.length; dx++) {
-        const color = CAMPFIRE_COLORS[row[dx]];
-        if (!color) continue;
-        ctx.fillStyle = color;
-        ctx.fillRect(left + dx, top + dy, 1, 1);
-      }
-    });
-  }
-  drawFrame();
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = false;
-  let timer;
-  function updateAnimation() {
-    clearInterval(timer);
-    if (reducedMotion.matches) {
-      frame = 0;
-      drawFrame();
-    } else if (inView && !document.hidden) {
-      timer = setInterval(() => {
-        frame = (frame + 1) % CAMPFIRE_FRAMES.length;
-        drawFrame();
-      }, 140);
-    }
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    updateAnimation();
-  });
-  observer.observe(cv);
-  reducedMotion.addEventListener('change', updateAnimation);
-  document.addEventListener('visibilitychange', updateAnimation);
-
-  return () => {
-    clearInterval(timer);
-    observer.disconnect();
-    reducedMotion.removeEventListener('change', updateAnimation);
-    document.removeEventListener('visibilitychange', updateAnimation);
-  };
-}
-
-function paintHome(cv) {
-  const w = 342, h = 192; cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
-  const sky = ctx.createLinearGradient(0, 0, 0, h);
-  sky.addColorStop(0, '#b7b3d9'); sky.addColorStop(.42, '#d9b2c4'); sky.addColorStop(.62, '#f0b48a'); sky.addColorStop(.74, '#f6c46e');
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
-  const sun = ctx.createRadialGradient(214, 136, 2, 214, 136, 40);
-  sun.addColorStop(0, 'rgba(255,236,170,1)'); sun.addColorStop(.25, 'rgba(255,214,130,.7)'); sun.addColorStop(1, 'rgba(255,214,130,0)');
-  ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
-  ridge(ctx, w, h, 132, 7, 1.3, '#8f6f93', [[70, 26, 18], [250, 34, 14]]);
-  ridge(ctx, w, h, 146, 5, 3.1, '#5e4368', [[150, 22, 14], [310, 18, 10]]);
-  ridge(ctx, w, h, 160, 4, 5.2, '#36263f', [[40, 14, 8]]);
-  ctx.fillStyle = '#231829'; ctx.fillRect(0, 172, w, h - 172);
-  // granite boulders + bushes
-  [[24, 168, 9, 5], [36, 170, 6, 4], [292, 167, 11, 6], [306, 170, 6, 4], [190, 171, 5, 3]].forEach(([x, y, rx, ry]) => { ctx.fillStyle = '#2c1f33'; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); });
-  // a small stone kraal in the foreground
-  for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; if (a > -0.5 && a < 0.5) continue; ctx.fillStyle = i % 3 ? '#4a3752' : '#5b4663'; ctx.fillRect(Math.round(HOME_KRAAL.x + Math.cos(a) * 18), Math.round(HOME_KRAAL.y + Math.sin(a) * 5), 2, 2); }
-  dither(ctx, w, h, 6, .58);
-  const stopCampfire = animateCampfire(cv, ctx);
-  const stopPositioning = positionHomeKraal(cv);
-  return () => {
-    stopCampfire();
-    stopPositioning();
-  };
-}
 function paintSub(cv) {
   const w = 342, h = 192; cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
   const sky = ctx.createLinearGradient(0, 0, 0, h);
@@ -1922,7 +1930,7 @@ function paintSub(cv) {
   for (let i = 0; i < 22; i++) { ctx.fillStyle = rnd() > .5 ? '#ffd23a' : '#ffb35a'; ctx.fillRect((150 + rnd() * 120) | 0, (160 + rnd() * 9) | 0, 1, 1); }
   dither(ctx, w, h, 6);
 }
-paintHome(document.getElementById('bg-home'));
+
 paintSub(document.getElementById('bg-sub'));
 
 paintGlyphs(); fillSlots();
